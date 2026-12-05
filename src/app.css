@@ -1,71 +1,101 @@
-/* Flat Material 3 tokens. Light is the default; dark follows the system or the explicit data-theme. */
+/*
+  Recipe cards on a desk. The page is the desk, recipes are paper cards with a red
+  header line and pale blue ruled lines, the way an index card is printed.
+  Light is the default; dark follows the system, or an explicit data-theme.
+*/
 :root {
-  --surface: #fdfbf7;
-  --surface-container: #f2eee6;
-  --on-surface: #1c1b19;
-  --on-surface-variant: #4d483f;
-  --outline: #7d776b;
-  --outline-variant: #d3ccbd;
-  --primary: #2f6148;
-  --primary-container: #c7ead2;
-  --on-primary-container: #072014;
+  --desk: #dde2dc;
+  --paper: #fffefa;
+  --ink: #22211e;
+  --ink-soft: #5d5a53;
+  --rule: #c3d3e4;
+  --margin: #c4503b; /* the red header line */
+  --pen: #284c86; /* blue ink, for actions and controls */
+  --edge: #cdd2ca;
+  --lift: 0 1px 2px rgba(30, 40, 30, 0.14), 0 14px 24px -16px rgba(30, 40, 30, 0.55);
+
+  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
 
   color-scheme: light;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  font-size: 16px;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: 17px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --surface: #161512;
-    --surface-container: #211f1b;
-    --on-surface: #ece8df;
-    --on-surface-variant: #c9c3b6;
-    --outline: #938d80;
-    --outline-variant: #4a463e;
-    --primary: #9fd4b3;
-    --primary-container: #1d4a33;
-    --on-primary-container: #c7ead2;
+    --desk: #121512;
+    --paper: #1e201d;
+    --ink: #ece9e0;
+    --ink-soft: #aeaa9f;
+    --rule: #34465c;
+    --margin: #e0765f;
+    --pen: #9dbcec;
+    --edge: #2f342e;
+    --lift: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 24px -16px rgba(0, 0, 0, 0.9);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --surface: #161512;
-  --surface-container: #211f1b;
-  --on-surface: #ece8df;
-  --on-surface-variant: #c9c3b6;
-  --outline: #938d80;
-  --outline-variant: #4a463e;
-  --primary: #9fd4b3;
-  --primary-container: #1d4a33;
-  --on-primary-container: #c7ead2;
+  --desk: #121512;
+  --paper: #1e201d;
+  --ink: #ece9e0;
+  --ink-soft: #aeaa9f;
+  --rule: #34465c;
+  --margin: #e0765f;
+  --pen: #9dbcec;
+  --edge: #2f342e;
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 24px -16px rgba(0, 0, 0, 0.9);
   color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: var(--surface);
-  color: var(--on-surface);
+  background: var(--desk);
+  color: var(--ink);
   min-height: 100svh;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 24px 48px;
-  box-sizing: border-box;
+  padding-top: max(12px, env(safe-area-inset-top, 0px));
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 
 #app {
-  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* A sheet of card stock. */
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  box-shadow: var(--lift);
+}
+
+/* Small-caps section label. */
+.cap {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-caps: all-small-caps;
 }
 
 button {
-  font: inherit;
+  font-family: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--pen);
   outline-offset: 2px;
 }
 
@@ -75,5 +105,6 @@ button {
   *::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }

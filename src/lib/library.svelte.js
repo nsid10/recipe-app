@@ -1,0 +1,72 @@
+// The recipe library: the bundled sample recipes plus any edits and new recipes.
+// Edits are kept in this browser's localStorage until recipes move to a database.
+import { samples, blankRecipe } from './recipes.js'
+
+const KEY = 'recipeApp.recipes.v1'
+
+function read() {
+  try {
+    const value = JSON.parse(localStorage.getItem(KEY) ?? '{}')
+    return value && typeof value === 'object' ? value : {}
+  } catch {
+    return {}
+  }
+}
+
+function write(value) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(value))
+  } catch {
+    // Storage can be blocked (private windows); the app still works for this visit.
+  }
+}
+
+class Library {
+  stored = $state(read())
+  sampleIds = new Set(samples.map((sample) => sample.id))
+
+  // Samples first (with any edits applied), then recipes the user created.
+  get list() {
+    const fromSamples = samples.map((sample) => this.stored[sample.id] ?? sample)
+    const custom = Object.values(this.stored).filter((recipe) => !this.sampleIds.has(recipe.id))
+    return [...fromSamples, ...custom]
+  }
+
+  get(id) {
+    return this.list.find((recipe) => recipe.id === id) ?? null
+  }
+
+  isSample(id) {
+    return this.sampleIds.has(id)
+  }
+
+  isEdited(id) {
+    return this.sampleIds.has(id) && id in this.stored
+  }
+
+  save(recipe) {
+    this.stored[recipe.id] = recipe
+    write($state.snapshot(this.stored))
+  }
+
+  // Puts a sample recipe back to the version that ships with the app.
+  reset(id) {
+    delete this.stored[id]
+    write($state.snapshot(this.stored))
+  }
+
+  // Only recipes the user created can be deleted.
+  remove(id) {
+    if (this.sampleIds.has(id)) return
+    delete this.stored[id]
+    write($state.snapshot(this.stored))
+  }
+
+  create() {
+    const recipe = blankRecipe()
+    this.save(recipe)
+    return recipe.id
+  }
+}
+
+export const library = new Library()

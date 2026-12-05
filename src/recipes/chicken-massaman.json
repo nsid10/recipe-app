@@ -2,86 +2,49 @@
   "id": "chicken-massaman",
   "title": "Chicken Massaman",
   "servings": 5,
-  "equipment": ["Dutch oven"],
+  "equipment": ["Dutch Oven"],
   "ingredients": [
-    { "id": "paste", "name": "Massaman curry paste", "amount": "4 oz" },
-    { "id": "chicken", "name": "chicken", "amount": "1 pound" },
-    { "id": "onion", "name": "onion", "amount": "1" },
-    { "id": "potatoes", "name": "medium potatoes", "amount": "3" },
-    { "id": "carrots", "name": "carrots", "amount": "2" },
-    { "id": "oil", "name": "vegetable oil", "amount": "2 Tbsp" },
-    { "id": "coconut", "name": "unsweetened coconut cream, full fat", "amount": "14 oz" },
-    { "id": "ginger", "name": "ginger", "amount": "0.5 tsp" },
-    { "id": "sugar", "name": "brown sugar", "amount": "2 Tbsp" },
-    { "id": "lime", "name": "lime juice", "amount": "1 Tbsp" },
-    { "id": "worcestershire", "name": "Worcestershire sauce", "amount": "1 Tbsp" },
-    { "id": "peanut", "name": "creamy peanut butter", "amount": "1 Tbsp" }
+    { "id": "paste", "amount": "4 oz", "name": "Massaman curry paste", "group": "" },
+    { "id": "chicken", "amount": "1 pound", "name": "chicken", "group": "" },
+    { "id": "onion", "amount": "1", "name": "onion", "group": "" },
+    { "id": "potatoes", "amount": "3", "name": "medium potatoes", "group": "" },
+    { "id": "carrots", "amount": "2", "name": "carrots", "group": "" },
+    { "id": "oil", "amount": "2 Tbsp", "name": "vegetable oil", "group": "" },
+    { "id": "coconut", "amount": "14 oz", "name": "unsweetened coconut cream, full fat", "group": "" },
+    { "id": "ginger", "amount": "0.5 tsp", "name": "ginger", "group": "" },
+    { "id": "sugar", "amount": "2 Tbsp", "name": "brown sugar", "group": "" },
+    { "id": "lime", "amount": "1 Tbsp", "name": "lime juice", "group": "" },
+    { "id": "worcestershire", "amount": "1 Tbsp", "name": "Worcestershire sauce", "group": "" },
+    { "id": "peanut", "amount": "1 Tbsp", "name": "creamy peanut butter", "group": "" }
+  ],
+  "instructions": [
+    { "id": "i1", "section": "Prep", "text": "Peel and dice potatoes. Peel and slice carrots." },
+    { "id": "i2", "section": "Prep", "text": "Thinly slice the onion" },
+    { "id": "i3", "section": "Prep", "text": "Cut chicken into 1 inch cubes" },
+    { "id": "i4", "section": "Cook", "text": "Heat vegetable oil in an extra large skillet or Dutch oven over medium heat. Stir in curry paste; cook and stir for about 2-3 minutes. This is strong, make sure your windows are open and a fan is blowing." },
+    { "id": "i5", "section": "Cook", "text": "Add 1 can coconut cream and stir until well blended." },
+    { "id": "i6", "section": "Cook", "text": "Add ginger, sugar, lime juice, and Worcestershire. Bring to a boil." },
+    { "id": "i7", "section": "Cook", "text": "Add onion and chicken to the sauce. Reduce to a simmer. When chicken is white and cooked through (about 5 min or so), bring back to a boil." },
+    { "id": "i8", "section": "Cook", "text": "Add the potatoes, carrots, and peanut butter and stir until everything is well mixed. Cover and simmer for about 15 minutes or until potatoes are no longer crunchy in the middle." }
   ],
   "pages": [
     {
       "id": "main",
       "title": "Main",
-      "steps": [
-        {
-          "id": "prep-potatoes-carrots",
-          "phase": "prep",
-          "text": "Peel and dice potatoes. Peel and slice carrots.",
-          "ingredientIds": ["potatoes", "carrots"],
-          "minutes": null
-        },
-        {
-          "id": "prep-onion",
-          "phase": "prep",
-          "text": "Thinly slice the onion.",
-          "ingredientIds": ["onion"],
-          "minutes": null
-        },
-        {
-          "id": "prep-chicken",
-          "phase": "prep",
-          "text": "Cut chicken into 1 inch cubes.",
-          "ingredientIds": ["chicken"],
-          "minutes": null
-        },
-        {
-          "id": "cook-paste",
-          "phase": "cook",
-          "text": "Heat vegetable oil in an extra large skillet or Dutch oven over medium heat. Stir in curry paste; cook and stir for about 2-3 minutes. This is strong, so open the windows and run a fan.",
-          "ingredientIds": ["oil", "paste"],
-          "minutes": 3
-        },
-        {
-          "id": "cook-coconut",
-          "phase": "cook",
-          "text": "Add 1 can coconut cream and stir until well blended.",
-          "ingredientIds": ["coconut"],
-          "minutes": null
-        },
-        {
-          "id": "cook-flavour",
-          "phase": "cook",
-          "text": "Add ginger, sugar, lime juice and Worcestershire. Bring to a boil.",
-          "ingredientIds": ["ginger", "sugar", "lime", "worcestershire"],
-          "minutes": null
-        },
-        {
-          "id": "cook-chicken",
-          "phase": "cook",
-          "text": "Add onion and chicken to the sauce. Reduce to a simmer. When the chicken is white and cooked through (about 5 minutes), bring back to a boil.",
-          "ingredientIds": ["onion", "chicken"],
-          "minutes": 5
-        },
-        {
-          "id": "cook-simmer",
-          "phase": "cook",
-          "text": "Add the potatoes, carrots and peanut butter and stir until everything is well mixed. Cover and simmer for about 15 minutes, until the potatoes are no longer crunchy in the middle.",
-          "ingredientIds": ["potatoes", "carrots", "peanut"],
-          "minutes": 15
-        }
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Thinly slice", "minutes": null },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["potatoes"], "label": "", "action": "Peel and dice", "minutes": null },
+        { "id": "p3", "phase": "prep", "ingredientIds": ["carrots"], "label": "", "action": "Peel and slice", "minutes": null },
+        { "id": "p4", "phase": "prep", "ingredientIds": ["chicken"], "label": "", "action": "Cut into 1 inch cubes", "minutes": null },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil", "paste"], "label": "", "action": "Fry paste on medium heat", "minutes": 3 },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["coconut"], "label": "", "action": "Stir until blended", "minutes": null },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["ginger", "sugar", "lime", "worcestershire"], "label": "", "action": "Bring to a boil", "minutes": null },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["onion", "chicken"], "label": "", "action": "Simmer until chicken is cooked", "minutes": 5 },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["potatoes", "carrots", "peanut"], "label": "", "action": "Cover and simmer", "minutes": 15 }
       ]
     }
   ],
   "notes": [
-    "Serve hot over rice. Garnish with extra cilantro and/or limes if desired."
+    "Serve hot over rice and garnish with extra cilantro and/or limes if desired."
   ]
 }

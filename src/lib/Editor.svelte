@@ -1,7 +1,8 @@
 <script>
   import { untrack } from 'svelte'
   import { library } from './library.svelte.js'
-  import { newId } from './recipes.js'
+  import { newId, allIngredients } from './recipes.js'
+  import { syncRows, PHASES } from './cards.js'
   import { go } from './route.svelte.js'
 
   let { recipe } = $props()
@@ -9,8 +10,8 @@
   // Edit a private copy. Every change is saved to this device as it is made.
   let draft = $state(untrack(() => structuredClone($state.snapshot(recipe))))
   let equipmentText = $state(untrack(() => recipe.equipment.join(', ')))
-  let pageId = $state(untrack(() => recipe.pages[0]?.id ?? null))
   let confirming = $state(false)
+  let confirmingPage = $state(null)
 
   let ready = false
   $effect(() => {
@@ -22,14 +23,20 @@
     untrack(() => library.save(snapshot))
   })
 
-  let page = $derived(draft.pages.find((p) => p.id === pageId) ?? draft.pages[0])
-  let groups = $derived([...new Set(draft.ingredients.map((ing) => ing.group).filter(Boolean))])
   let isSample = $derived(library.isSample(recipe.id))
+  let everyIngredient = $derived(allIngredients(draft))
+  let multiPage = $derived(draft.pages.length > 1)
+  const PHASE_NAMES = { prep: 'Prep', cook: 'Cook' }
 
   function move(list, index, step) {
     const target = index + step
     if (target < 0 || target >= list.length) return
     ;[list[index], list[target]] = [list[target], list[index]]
+  }
+
+  // Card steps that come from the ingredient tables are rebuilt after every ingredient change.
+  function resync() {
+    for (const p of draft.pages) p.rows = syncRows(p)
   }
 
   function setEquipment(event) {
@@ -40,26 +47,65 @@
       .filter(Boolean)
   }
 
-  function addIngredient() {
-    draft.ingredients.push({ id: newId('ing'), amount: '', name: '', group: groups.at(-1) ?? '' })
+  function addIngredient(page) {
+    page.ingredients.push({ id: newId('ing'), amount: '', name: '', prep: '', cook: '' })
   }
 
-  function removeIngredient(id) {
-    draft.ingredients = draft.ingredients.filter((ing) => ing.id !== id)
+  function setAction(ing, phase, event) {
+    ing[phase] = event.currentTarget.value
+    resync()
+  }
+
+  function dropIngredientIds(ids) {
     for (const p of draft.pages) {
-      for (const row of p.rows) row.ingredientIds = row.ingredientIds.filter((x) => x !== id)
+      for (const row of p.rows) row.ingredientIds = row.ingredientIds.filter((x) => !ids.includes(x))
     }
   }
 
-  function addRow() {
-    page.rows.push({
-      id: newId('row'),
-      phase: 'prep',
-      ingredientIds: [],
-      label: '',
-      action: '',
-      minutes: null,
-    })
+  function removeIngredient(page, id) {
+    page.ingredients = page.ingredients.filter((ing) => ing.id !== id)
+    dropIngredientIds([id])
+    resync()
+  }
+
+  function moveIngredient(page, index, step) {
+    move(page.ingredients, index, step)
+    resync()
+  }
+
+  function addPage() {
+    draft.pages.push({ id: newId('page'), title: 'New page', ingredients: [], rows: [] })
+  }
+
+  function removePage(page) {
+    if (draft.pages.length < 2) return
+    if (confirmingPage !== page.id) {
+      confirmingPage = page.id
+      return
+    }
+    confirmingPage = null
+    const ids = page.ingredients.map((ing) => ing.id)
+    draft.pages = draft.pages.filter((p) => p.id !== page.id)
+    dropIngredientIds(ids)
+    resync()
+  }
+
+  // Steps added by hand. They are never rebuilt, so they can use ingredients from any page.
+  function addStep(page, phase) {
+    page.rows.push({ id: newId('row'), phase, ingredientIds: [], label: '', action: '', minutes: null })
+  }
+
+  function moveStep(page, row, step) {
+    const same = page.rows.filter((r) => r.phase === row.phase)
+    const next = same[same.findIndex((r) => r.id === row.id) + step]
+    if (!next) return
+    const i = page.rows.findIndex((r) => r.id === row.id)
+    const j = page.rows.findIndex((r) => r.id === next.id)
+    ;[page.rows[i], page.rows[j]] = [page.rows[j], page.rows[i]]
+  }
+
+  function removeStep(page, row) {
+    page.rows = page.rows.filter((r) => r.id !== row.id)
   }
 
   function toggleIngredient(row, id) {
@@ -70,21 +116,14 @@
 
   function pickerSummary(row) {
     const names = row.ingredientIds
-      .map((id) => draft.ingredients.find((ing) => ing.id === id)?.name)
+      .map((id) => everyIngredient.find((ing) => ing.id === id)?.name)
       .filter(Boolean)
     return names.length ? names.join(', ') : 'Choose ingredients'
   }
 
-  function addPage() {
-    const created = { id: newId('page'), title: 'New page', rows: [] }
-    draft.pages.push(created)
-    pageId = created.id
-  }
-
-  function removePage() {
-    if (draft.pages.length < 2) return
-    draft.pages = draft.pages.filter((p) => p.id !== page.id)
-    pageId = draft.pages[0].id
+  function ingredientText(id) {
+    const ing = everyIngredient.find((x) => x.id === id)
+    return ing ? [ing.amount, ing.name].filter(Boolean).join(' ') : ''
   }
 
   function addInstruction() {
@@ -136,111 +175,147 @@
 
   <section class="paper block">
     <h2 class="cap">Ingredients</h2>
-    <div class="scroll">
-      <table>
-        <thead>
-          <tr><th>Amount</th><th>Name</th><th>Group</th><th class="ctl-h"><span class="sr">Actions</span></th></tr>
-        </thead>
-        <tbody>
-          {#each draft.ingredients as ing, i (ing.id)}
-            <tr>
-              <td class="narrow"><input bind:value={ing.amount} aria-label="Amount" /></td>
-              <td class="wide"><input bind:value={ing.name} aria-label="Name" /></td>
-              <td class="mid"><input bind:value={ing.group} list="groups-{recipe.id}" aria-label="Group" /></td>
-              <td class="ctl">
-                <button onclick={() => move(draft.ingredients, i, -1)} aria-label="Move up">↑</button>
-                <button onclick={() => move(draft.ingredients, i, 1)} aria-label="Move down">↓</button>
-                <button onclick={() => removeIngredient(ing.id)} aria-label="Delete ingredient">×</button>
-              </td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
-    <datalist id="groups-{recipe.id}">
-      {#each groups as group (group)}<option value={group}></option>{/each}
-    </datalist>
-    <button class="add" onclick={addIngredient}>+ Add ingredient</button>
+    <p class="hint">
+      One stack per page, such as a marinade and a sauce. Prep and Cook are short actions for the cards;
+      ingredients with the same action share one step.
+    </p>
+
+    {#each draft.pages as page (page.id)}
+      <div class="stack">
+        <div class="stack-head">
+          <label class="field">
+            <span>Page name</span>
+            <input bind:value={page.title} />
+          </label>
+          <button
+            class="quiet"
+            class:danger={confirmingPage === page.id}
+            onclick={() => removePage(page)}
+            disabled={!multiPage}
+          >
+            {confirmingPage === page.id ? 'Tap again to remove' : 'Remove page'}
+          </button>
+        </div>
+
+        <div class="scroll">
+          <table class="ings">
+            <thead>
+              <tr>
+                <th>Amount</th><th>Ingredient</th>
+                <th class="prep-h">Prep</th><th class="cook-h">Cook</th>
+                <th class="ctl-h"><span class="sr">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each page.ingredients as ing, i (ing.id)}
+                <tr>
+                  <td class="narrow"><input bind:value={ing.amount} aria-label="Amount" /></td>
+                  <td class="wide"><input bind:value={ing.name} aria-label="Ingredient" /></td>
+                  <td class="act prep-c">
+                    <input value={ing.prep ?? ''} oninput={(e) => setAction(ing, 'prep', e)} aria-label="Prep action" />
+                  </td>
+                  <td class="act cook-c">
+                    <input value={ing.cook ?? ''} oninput={(e) => setAction(ing, 'cook', e)} aria-label="Cook action" />
+                  </td>
+                  <td class="ctl">
+                    <button onclick={() => moveIngredient(page, i, -1)} aria-label="Move up">↑</button>
+                    <button onclick={() => moveIngredient(page, i, 1)} aria-label="Move down">↓</button>
+                    <button onclick={() => removeIngredient(page, ing.id)} aria-label="Delete ingredient">×</button>
+                  </td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+        <button class="add" onclick={() => addIngredient(page)}>+ Add ingredient</button>
+      </div>
+    {/each}
+
+    <button class="add" onclick={addPage}>+ Add page</button>
   </section>
 
   <section class="paper block">
     <h2 class="cap">Card steps</h2>
-    <p class="hint">Each row is one step on the Prep or Cook card. Ingredients go top left, the action bottom right.</p>
-
-    <div class="pages" role="group" aria-label="Pages">
-      {#each draft.pages as p (p.id)}
-        <button class="tab" aria-pressed={p.id === page.id} onclick={() => (pageId = p.id)}>
-          {p.title || 'Untitled'}
-        </button>
-      {/each}
-      <button class="tab ghost" onclick={addPage}>+ Page</button>
-    </div>
-
-    <div class="two">
-      <label class="field">
-        <span>Page name</span>
-        <input bind:value={page.title} />
-      </label>
-      <div class="field">
-        <span class="sr">Remove page</span>
-        <button class="quiet" onclick={removePage} disabled={draft.pages.length < 2}>Remove this page</button>
-      </div>
-    </div>
+    <p class="hint">
+      Built from the Prep and Cook actions above, page after page. Set minutes here; Cook turns them into a timer.
+      Steps you add yourself can use any ingredient, or none.
+    </p>
 
     <div class="scroll">
       <table class="steps">
+        <colgroup><col class="c-ing" /><col /><col class="c-min" /><col class="c-ctl" /></colgroup>
         <thead>
           <tr>
-            <th>Ingredients</th><th>Action</th><th>Card</th><th>Min</th>
+            <th>Ingredients</th><th>Step</th><th>Min</th>
             <th class="ctl-h"><span class="sr">Actions</span></th>
           </tr>
         </thead>
-        <tbody>
-          {#each page.rows as row, i (row.id)}
-            <tr>
-              <td class="picker-cell">
-                <details>
-                  <summary>{pickerSummary(row)}</summary>
-                  <div class="menu">
-                    {#each draft.ingredients as ing (ing.id)}
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked={row.ingredientIds.includes(ing.id)}
-                          onchange={() => toggleIngredient(row, ing.id)}
-                        />
-                        <span>{ing.amount} {ing.name}</span>
-                      </label>
-                    {:else}
-                      <p class="hint">Add ingredients first.</p>
-                    {/each}
-                  </div>
-                </details>
-                {#if !row.ingredientIds.length}
-                  <input class="small" bind:value={row.label} placeholder="Label, such as The sauce" aria-label="Label" />
-                {/if}
-              </td>
-              <td class="wide"><input bind:value={row.action} aria-label="Action" /></td>
-              <td class="narrow">
-                <select bind:value={row.phase} aria-label="Card">
-                  <option value="prep">Prep</option>
-                  <option value="cook">Cook</option>
-                </select>
-              </td>
-              <td class="tiny">
-                <input type="number" min="0" step="0.5" inputmode="decimal" bind:value={row.minutes} aria-label="Minutes" />
-              </td>
-              <td class="ctl">
-                <button onclick={() => move(page.rows, i, -1)} aria-label="Move up">↑</button>
-                <button onclick={() => move(page.rows, i, 1)} aria-label="Move down">↓</button>
-                <button onclick={() => page.rows.splice(i, 1)} aria-label="Delete step">×</button>
-              </td>
-            </tr>
-          {/each}
-        </tbody>
+        {#each draft.pages as page (page.id)}
+          <tbody>
+            {#if multiPage}
+              <tr class="page-band"><th colspan="4">{page.title || 'Untitled'}</th></tr>
+            {/if}
+            {#each PHASES as phase (phase)}
+              <tr class="phase-band {phase}"><th colspan="4">{PHASE_NAMES[phase]}</th></tr>
+              {#each page.rows.filter((r) => r.phase === phase) as row (row.id)}
+                <tr>
+                  {#if row.auto}
+                    <td class="picker-cell">
+                      <ul class="made">
+                        {#each row.ingredientIds as id (id)}<li>{ingredientText(id)}</li>{/each}
+                      </ul>
+                    </td>
+                    <td class="wide"><p class="made-action">{row.action}</p></td>
+                  {:else}
+                    <td class="picker-cell">
+                      <details>
+                        <summary>{pickerSummary(row)}</summary>
+                        <div class="menu">
+                          {#each draft.pages as from (from.id)}
+                            {#if multiPage && from.ingredients.length}<strong>{from.title}</strong>{/if}
+                            {#each from.ingredients as ing (ing.id)}
+                              <label>
+                                <input
+                                  type="checkbox"
+                                  checked={row.ingredientIds.includes(ing.id)}
+                                  onchange={() => toggleIngredient(row, ing.id)}
+                                />
+                                <span>{ing.amount} {ing.name}</span>
+                              </label>
+                            {/each}
+                          {:else}
+                            <p class="hint">Add ingredients first.</p>
+                          {/each}
+                        </div>
+                      </details>
+                      {#if !row.ingredientIds.length}
+                        <input class="small" bind:value={row.label} placeholder="Label, such as The sauce" aria-label="Label" />
+                      {/if}
+                    </td>
+                    <td class="wide"><input bind:value={row.action} aria-label="Step" /></td>
+                  {/if}
+                  <td class="tiny">
+                    <input type="number" min="0" step="0.5" inputmode="decimal" bind:value={row.minutes} aria-label="Minutes" />
+                  </td>
+                  <td class="ctl">
+                    <button onclick={() => moveStep(page, row, -1)} aria-label="Move up">↑</button>
+                    <button onclick={() => moveStep(page, row, 1)} aria-label="Move down">↓</button>
+                    {#if !row.auto}
+                      <button onclick={() => removeStep(page, row)} aria-label="Delete step">×</button>
+                    {/if}
+                  </td>
+                </tr>
+              {/each}
+              <tr class="add-row">
+                <td colspan="4">
+                  <button class="add" onclick={() => addStep(page, phase)}>+ {PHASE_NAMES[phase]} step</button>
+                </td>
+              </tr>
+            {/each}
+          </tbody>
+        {/each}
       </table>
     </div>
-    <button class="add" onclick={addRow}>+ Add step</button>
   </section>
 
   <section class="paper block">
@@ -303,9 +378,14 @@
 </div>
 
 <style>
+  /* The page is a 600px column. On a wide screen the editor breaks out of it, centred. */
   .editor {
     display: grid;
     gap: 18px;
+    width: max(100%, min(1180px, calc(100vw - 48px)));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .block {
@@ -378,10 +458,6 @@
     padding: 8px;
   }
 
-  select {
-    background: var(--paper);
-  }
-
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
@@ -396,6 +472,21 @@
     font-style: italic;
   }
 
+  /* One ingredient stack per page, one after the other. */
+  .stack {
+    display: grid;
+    gap: 10px;
+    padding: 12px 0 14px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .stack-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+  }
+
   .scroll {
     overflow-x: auto;
     margin: 0 -4px;
@@ -408,8 +499,25 @@
     min-width: 520px;
   }
 
+  table.ings {
+    min-width: 760px;
+  }
+
   table.steps {
     min-width: 640px;
+    table-layout: fixed;
+  }
+
+  .c-ing {
+    width: 40%;
+  }
+
+  .c-min {
+    width: 72px;
+  }
+
+  .c-ctl {
+    width: 116px;
   }
 
   table.text-table {
@@ -433,14 +541,58 @@
     vertical-align: top;
   }
 
-  .narrow {
-    width: 20%;
-    min-width: 92px;
+  /* Prep and Cook are told apart by colour, in the headings and the cells below them. */
+  .prep-h,
+  .phase-band.prep th {
+    color: var(--pen);
+    border-bottom-color: var(--pen);
   }
 
-  .mid {
-    width: 22%;
-    min-width: 130px;
+  .cook-h,
+  .phase-band.cook th {
+    color: var(--margin);
+    border-bottom-color: var(--margin);
+  }
+
+  .prep-c {
+    background: color-mix(in srgb, var(--pen) 7%, transparent);
+  }
+
+  .cook-c {
+    background: color-mix(in srgb, var(--margin) 7%, transparent);
+  }
+
+  .phase-band th {
+    font-size: 0.95rem;
+    padding-top: 10px;
+  }
+
+  .phase-band.prep th {
+    background: color-mix(in srgb, var(--pen) 7%, transparent);
+  }
+
+  .phase-band.cook th {
+    background: color-mix(in srgb, var(--margin) 7%, transparent);
+  }
+
+  .page-band th {
+    font-size: 1.05rem;
+    font-variant-caps: normal;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--ink);
+    padding-top: 18px;
+    border-bottom: 2px solid var(--ink-soft);
+  }
+
+  .add-row td {
+    border-bottom: none;
+    padding: 6px 6px 2px;
+  }
+
+  .narrow {
+    width: 14%;
+    min-width: 100px;
   }
 
   .tiny {
@@ -449,8 +601,13 @@
   }
 
   .wide {
-    width: 40%;
+    width: 34%;
     min-width: 200px;
+  }
+
+  .act {
+    width: 22%;
+    min-width: 150px;
   }
 
   .ctl-h {
@@ -461,8 +618,8 @@
   .ctl {
     position: sticky;
     right: 0;
-    width: 108px;
-    min-width: 108px;
+    width: 116px;
+    min-width: 116px;
     padding: 4px;
     white-space: nowrap;
     background: var(--paper);
@@ -490,6 +647,21 @@
 
   .picker-cell {
     min-width: 200px;
+    width: 34%;
+  }
+
+  /* Steps built from the ingredient tables are shown as plain text; change them above. */
+  .made {
+    list-style: none;
+    margin: 0;
+    padding: 6px 4px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .made-action {
+    margin: 0;
+    padding: 8px 4px;
   }
 
   details summary {
@@ -517,6 +689,13 @@
     overflow-y: auto;
   }
 
+  .menu strong {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+    padding-top: 4px;
+  }
+
   .menu label {
     display: flex;
     gap: 8px;
@@ -533,13 +712,6 @@
     flex: none;
   }
 
-  .pages {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .tab,
   .add,
   .quiet {
     font: inherit;
@@ -555,20 +727,10 @@
       color 160ms ease;
   }
 
-  .tab[aria-pressed='true'] {
-    background: var(--pen);
-    border-color: var(--pen);
-    color: var(--paper);
-  }
-
-  .tab.ghost,
   .add {
     color: var(--pen);
     border-color: var(--pen);
     border-style: dashed;
-  }
-
-  .add {
     justify-self: start;
   }
 

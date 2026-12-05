@@ -3,11 +3,14 @@
 //
 // Recipe shape:
 //   id, title, servings, equipment[]
-//   ingredients[]  { id, amount, name, group }
 //   instructions[] { id, section, text }          the full text, as written in the source recipe
-//   pages[]        { id, title, rows[] }          the short-hand card view
-//     rows[]       { id, phase, ingredientIds[], label, action, minutes }
+//   pages[]        { id, title, ingredients[], rows[] }   one ingredient stack and its card steps
+//     ingredients[] { id, amount, name, prep, cook }       prep and cook are short actions, may be empty
+//     rows[]       { id, phase, ingredientIds[], label, action, minutes, auto? }
+//                  auto rows are built from the ingredients' prep and cook text (see cards.js)
 //   notes[]
+import { allIngredients, newId } from './cards.js'
+
 const modules = import.meta.glob('../recipes/*.json', { eager: true, import: 'default' })
 
 export const samples = Object.values(modules).sort((a, b) => a.title.localeCompare(b.title))
@@ -19,12 +22,10 @@ export function rowsFor(page, phase) {
 
 // Maps ingredient ids to ingredient objects, so cards can show amounts and names.
 export function ingredientLookup(recipe) {
-  return Object.fromEntries(recipe.ingredients.map((ing) => [ing.id, ing]))
+  return Object.fromEntries(allIngredients(recipe).map((ing) => [ing.id, ing]))
 }
 
-export function newId(prefix = 'x') {
-  return `${prefix}-${Math.random().toString(36).slice(2, 8)}`
-}
+export { newId, allIngredients } from './cards.js'
 
 export function blankRecipe() {
   return {
@@ -32,9 +33,8 @@ export function blankRecipe() {
     title: 'New recipe',
     servings: 4,
     equipment: [],
-    ingredients: [],
     instructions: [],
-    pages: [{ id: newId('page'), title: 'Main', rows: [] }],
+    pages: [{ id: newId('page'), title: 'Main', ingredients: [], rows: [] }],
     notes: [],
   }
 }

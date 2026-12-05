@@ -2,15 +2,12 @@
   // The whole recipe as written: ingredients, instructions, notes. No short-hand.
   let { recipe } = $props()
 
-  let groups = $derived.by(() => {
-    const byName = new Map()
-    for (const ing of recipe.ingredients) {
-      const name = ing.group ?? ''
-      if (!byName.has(name)) byName.set(name, [])
-      byName.get(name).push(ing)
-    }
-    return [...byName].map(([name, items]) => ({ name, items }))
-  })
+  // One stack per page. A page's name heads its stack when the recipe has more than one.
+  let groups = $derived(
+    recipe.pages
+      .filter((page) => page.ingredients.length)
+      .map((page) => ({ id: page.id, name: recipe.pages.length > 1 ? page.title : '', items: page.ingredients })),
+  )
 
   // Consecutive instructions with the same section share one heading and keep counting.
   let runs = $derived.by(() => {
@@ -30,7 +27,7 @@
 <article class="paper page">
   <section>
     <h2 class="cap">Ingredients</h2>
-    {#each groups as group (group.name)}
+    {#each groups as group (group.id)}
       {#if group.name}<h3>{group.name}</h3>{/if}
       <ul class="ingredients">
         {#each group.items as ing (ing.id)}

@@ -1,5 +1,6 @@
 <script>
   import { consolidate } from './shopping.js'
+  import { allIngredients } from './cards.js'
 
   let { recipe } = $props()
 
@@ -17,7 +18,7 @@
   // Ticked items per recipe, kept on this device so the list survives a trip to the shop.
   let checkedByRecipe = $state(read())
 
-  let items = $derived(consolidate(recipe.ingredients))
+  let items = $derived(consolidate(allIngredients(recipe)))
   let checked = $derived(new Set(checkedByRecipe[recipe.id] ?? []))
   let doneCount = $derived(items.filter((item) => checked.has(item.key)).length)
 

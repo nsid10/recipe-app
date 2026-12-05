@@ -1,13 +1,16 @@
 // The recipe library: the bundled sample recipes plus any edits and new recipes.
 // Edits are kept in this browser's localStorage until recipes move to a database.
 import { samples, blankRecipe } from './recipes.js'
+import { normalizeRecipe } from './cards.js'
 
 const KEY = 'recipeApp.recipes.v1'
 
 function read() {
   try {
     const value = JSON.parse(localStorage.getItem(KEY) ?? '{}')
-    return value && typeof value === 'object' ? value : {}
+    if (!value || typeof value !== 'object') return {}
+    // Recipes saved by an older version are brought up to the current shape.
+    return Object.fromEntries(Object.entries(value).map(([id, recipe]) => [id, normalizeRecipe(recipe)]))
   } catch {
     return {}
   }

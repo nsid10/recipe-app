@@ -3,20 +3,6 @@
   "title": "Chicken Massaman",
   "servings": 5,
   "equipment": ["Dutch Oven"],
-  "ingredients": [
-    { "id": "paste", "amount": "4 oz", "name": "Massaman curry paste", "group": "" },
-    { "id": "chicken", "amount": "1 pound", "name": "chicken", "group": "" },
-    { "id": "onion", "amount": "1", "name": "onion", "group": "" },
-    { "id": "potatoes", "amount": "3", "name": "medium potatoes", "group": "" },
-    { "id": "carrots", "amount": "2", "name": "carrots", "group": "" },
-    { "id": "oil", "amount": "2 Tbsp", "name": "vegetable oil", "group": "" },
-    { "id": "coconut", "amount": "14 oz", "name": "unsweetened coconut cream, full fat", "group": "" },
-    { "id": "ginger", "amount": "0.5 tsp", "name": "ginger", "group": "" },
-    { "id": "sugar", "amount": "2 Tbsp", "name": "brown sugar", "group": "" },
-    { "id": "lime", "amount": "1 Tbsp", "name": "lime juice", "group": "" },
-    { "id": "worcestershire", "amount": "1 Tbsp", "name": "Worcestershire sauce", "group": "" },
-    { "id": "peanut", "amount": "1 Tbsp", "name": "creamy peanut butter", "group": "" }
-  ],
   "instructions": [
     { "id": "i1", "section": "Prep", "text": "Peel and dice potatoes. Peel and slice carrots." },
     { "id": "i2", "section": "Prep", "text": "Thinly slice the onion" },
@@ -31,16 +17,30 @@
     {
       "id": "main",
       "title": "Main",
+      "ingredients": [
+        { "id": "oil", "amount": "2 Tbsp", "name": "vegetable oil", "prep": "", "cook": "Fry paste on medium heat" },
+        { "id": "paste", "amount": "4 oz", "name": "Massaman curry paste", "prep": "", "cook": "Fry paste on medium heat" },
+        { "id": "chicken", "amount": "1 pound", "name": "chicken", "prep": "Cut into 1 inch cubes", "cook": "Simmer until chicken is cooked" },
+        { "id": "onion", "amount": "1", "name": "onion", "prep": "Thinly slice", "cook": "Simmer until chicken is cooked" },
+        { "id": "potatoes", "amount": "3", "name": "medium potatoes", "prep": "Peel and dice", "cook": "Cover and simmer" },
+        { "id": "carrots", "amount": "2", "name": "carrots", "prep": "Peel and slice", "cook": "Cover and simmer" },
+        { "id": "coconut", "amount": "14 oz", "name": "unsweetened coconut cream, full fat", "prep": "", "cook": "Stir until blended" },
+        { "id": "ginger", "amount": "0.5 tsp", "name": "ginger", "prep": "", "cook": "Bring to a boil" },
+        { "id": "sugar", "amount": "2 Tbsp", "name": "brown sugar", "prep": "", "cook": "Bring to a boil" },
+        { "id": "lime", "amount": "1 Tbsp", "name": "lime juice", "prep": "", "cook": "Bring to a boil" },
+        { "id": "worcestershire", "amount": "1 Tbsp", "name": "Worcestershire sauce", "prep": "", "cook": "Bring to a boil" },
+        { "id": "peanut", "amount": "1 Tbsp", "name": "creamy peanut butter", "prep": "", "cook": "Cover and simmer" }
+      ],
       "rows": [
-        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Thinly slice", "minutes": null },
-        { "id": "p2", "phase": "prep", "ingredientIds": ["potatoes"], "label": "", "action": "Peel and dice", "minutes": null },
-        { "id": "p3", "phase": "prep", "ingredientIds": ["carrots"], "label": "", "action": "Peel and slice", "minutes": null },
-        { "id": "p4", "phase": "prep", "ingredientIds": ["chicken"], "label": "", "action": "Cut into 1 inch cubes", "minutes": null },
-        { "id": "c1", "phase": "cook", "ingredientIds": ["oil", "paste"], "label": "", "action": "Fry paste on medium heat", "minutes": 3 },
-        { "id": "c2", "phase": "cook", "ingredientIds": ["coconut"], "label": "", "action": "Stir until blended", "minutes": null },
-        { "id": "c3", "phase": "cook", "ingredientIds": ["ginger", "sugar", "lime", "worcestershire"], "label": "", "action": "Bring to a boil", "minutes": null },
-        { "id": "c4", "phase": "cook", "ingredientIds": ["onion", "chicken"], "label": "", "action": "Simmer until chicken is cooked", "minutes": 5 },
-        { "id": "c5", "phase": "cook", "ingredientIds": ["potatoes", "carrots", "peanut"], "label": "", "action": "Cover and simmer", "minutes": 15 }
+        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Thinly slice", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["potatoes"], "label": "", "action": "Peel and dice", "minutes": null, "auto": true },
+        { "id": "p3", "phase": "prep", "ingredientIds": ["carrots"], "label": "", "action": "Peel and slice", "minutes": null, "auto": true },
+        { "id": "p4", "phase": "prep", "ingredientIds": ["chicken"], "label": "", "action": "Cut into 1 inch cubes", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil", "paste"], "label": "", "action": "Fry paste on medium heat", "minutes": 3, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["coconut"], "label": "", "action": "Stir until blended", "minutes": null, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["ginger", "sugar", "lime", "worcestershire"], "label": "", "action": "Bring to a boil", "minutes": null, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["chicken", "onion"], "label": "", "action": "Simmer until chicken is cooked", "minutes": 5, "auto": true },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["potatoes", "carrots", "peanut"], "label": "", "action": "Cover and simmer", "minutes": 15, "auto": true }
       ]
     }
   ],

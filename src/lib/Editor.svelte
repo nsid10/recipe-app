@@ -2,8 +2,9 @@
   import { untrack } from 'svelte'
   import { library } from './library.svelte.js'
   import { newId, allIngredients } from './recipes.js'
-  import { syncRows, PHASES } from './cards.js'
+  import { syncRows, runsOf, mergeWithNext, splitLast, cookStepsWithoutTime, PHASES } from './cards.js'
   import { go } from './route.svelte.js'
+  import { downloadJson } from './download.js'
 
   let { recipe } = $props()
 
@@ -26,6 +27,7 @@
   let isSample = $derived(library.isSample(recipe.id))
   let everyIngredient = $derived(allIngredients(draft))
   let multiPage = $derived(draft.pages.length > 1)
+  let missingTimes = $derived(cookStepsWithoutTime(draft).length)
   const PHASE_NAMES = { prep: 'Prep', cook: 'Cook' }
 
   function move(list, index, step) {
@@ -35,8 +37,26 @@
   }
 
   // Card steps that come from the ingredient tables are rebuilt after every ingredient change.
-  function resync() {
-    for (const p of draft.pages) p.rows = syncRows(p)
+  // A change to the table itself (adding, removing, moving, merging) also drops a custom step order.
+  function resync(reset = false) {
+    for (const p of draft.pages) p.rows = syncRows(p, reset)
+  }
+
+  // For each phase, the merged cells of a page: Map of ingredient index -> number of rows it spans.
+  function spans(page) {
+    return Object.fromEntries(
+      PHASES.map((phase) => [phase, new Map(runsOf(page.ingredients, phase).map((r) => [r.start, r.length]))]),
+    )
+  }
+
+  function merge(page, index, phase) {
+    mergeWithNext(page.ingredients, index, phase)
+    resync(true)
+  }
+
+  function split(page, index, phase) {
+    splitLast(page.ingredients, index, phase)
+    resync(true)
   }
 
   function setEquipment(event) {
@@ -49,6 +69,7 @@
 
   function addIngredient(page) {
     page.ingredients.push({ id: newId('ing'), amount: '', name: '', prep: '', cook: '' })
+    resync(true)
   }
 
   function setAction(ing, phase, event) {
@@ -63,14 +84,26 @@
   }
 
   function removeIngredient(page, id) {
+    const i = page.ingredients.findIndex((ing) => ing.id === id)
+    // If the removed ingredient held a merged cell, the next row takes over its action.
+    const below = page.ingredients[i + 1]
+    if (i >= 0 && below) {
+      for (const phase of PHASES) {
+        const join = phase + 'Join'
+        if (!page.ingredients[i][join] && below[join]) {
+          below[phase] = page.ingredients[i][phase]
+          below[join] = false
+        }
+      }
+    }
     page.ingredients = page.ingredients.filter((ing) => ing.id !== id)
     dropIngredientIds([id])
-    resync()
+    resync(true)
   }
 
   function moveIngredient(page, index, step) {
     move(page.ingredients, index, step)
-    resync()
+    resync(true)
   }
 
   function addPage() {
@@ -87,7 +120,7 @@
     const ids = page.ingredients.map((ing) => ing.id)
     draft.pages = draft.pages.filter((p) => p.id !== page.id)
     dropIngredientIds(ids)
-    resync()
+    resync(true)
   }
 
   // Steps added by hand. They are never rebuilt, so they can use ingredients from any page.
@@ -102,6 +135,7 @@
     const i = page.rows.findIndex((r) => r.id === row.id)
     const j = page.rows.findIndex((r) => r.id === next.id)
     ;[page.rows[i], page.rows[j]] = [page.rows[j], page.rows[i]]
+    page.customOrder = true
   }
 
   function removeStep(page, row) {
@@ -137,6 +171,10 @@
 
   function removeNote(index) {
     draft.notes.splice(index, 1)
+  }
+
+  function download() {
+    downloadJson(`${draft.id}.json`, $state.snapshot(draft))
   }
 
   function finishReset() {
@@ -176,8 +214,9 @@
   <section class="paper block">
     <h2 class="cap">Ingredients</h2>
     <p class="hint">
-      One stack per page, such as a marinade and a sauce. Prep and Cook are short actions for the cards;
-      ingredients with the same action share one step.
+      One stack per page, such as a marinade and a sauce. Prep and Cook are short actions for the cards.
+      Use ⤓ to merge a cell with the row below, like merging cells in a spreadsheet: merged ingredients share one
+      action and become one step. ⤒ splits the last row off again.
     </p>
 
     {#each draft.pages as page (page.id)}
@@ -208,15 +247,38 @@
             </thead>
             <tbody>
               {#each page.ingredients as ing, i (ing.id)}
+                {@const span = spans(page)}
                 <tr>
                   <td class="narrow"><input bind:value={ing.amount} aria-label="Amount" /></td>
                   <td class="wide"><input bind:value={ing.name} aria-label="Ingredient" /></td>
-                  <td class="act prep-c">
-                    <input value={ing.prep ?? ''} oninput={(e) => setAction(ing, 'prep', e)} aria-label="Prep action" />
-                  </td>
-                  <td class="act cook-c">
-                    <input value={ing.cook ?? ''} oninput={(e) => setAction(ing, 'cook', e)} aria-label="Cook action" />
-                  </td>
+                  {#each PHASES as phase (phase)}
+                    {#if span[phase].has(i)}
+                      <td class="act {phase}-c" rowspan={span[phase].get(i)}>
+                        <div class="cell">
+                          <input
+                            value={ing[phase] ?? ''}
+                            oninput={(e) => setAction(ing, phase, e)}
+                            aria-label="{PHASE_NAMES[phase]} action"
+                          />
+                          <button
+                            class="join"
+                            onclick={() => merge(page, i, phase)}
+                            disabled={i + span[phase].get(i) >= page.ingredients.length}
+                            title="Merge with the row below"
+                            aria-label="Merge {PHASE_NAMES[phase]} with the row below"
+                          >⤓</button>
+                          {#if span[phase].get(i) > 1}
+                            <button
+                              class="join"
+                              onclick={() => split(page, i, phase)}
+                              title="Split off the last row"
+                              aria-label="Split the last row off this {PHASE_NAMES[phase]} cell"
+                            >⤒</button>
+                          {/if}
+                        </div>
+                      </td>
+                    {/if}
+                  {/each}
                   <td class="ctl">
                     <button onclick={() => moveIngredient(page, i, -1)} aria-label="Move up">↑</button>
                     <button onclick={() => moveIngredient(page, i, 1)} aria-label="Move down">↓</button>
@@ -237,16 +299,22 @@
   <section class="paper block">
     <h2 class="cap">Card steps</h2>
     <p class="hint">
-      Built from the Prep and Cook actions above, page after page. Set minutes here; Cook turns them into a timer.
-      Steps you add yourself can use any ingredient, or none.
+      Built from the Prep and Cook actions above, page after page. Every Cook step needs a time, which becomes its
+      timer; a Prep time is optional. Reorder with the arrows. Changing the ingredient table puts steps back in its
+      order. Steps you add yourself can use any ingredient, or none.
     </p>
+    {#if missingTimes}
+      <p class="warn" role="alert">
+        {missingTimes} Cook {missingTimes === 1 ? 'step needs' : 'steps need'} a time before the Cook card is complete.
+      </p>
+    {/if}
 
     <div class="scroll">
       <table class="steps">
         <colgroup><col class="c-ing" /><col /><col class="c-min" /><col class="c-ctl" /></colgroup>
         <thead>
           <tr>
-            <th>Ingredients</th><th>Step</th><th>Min</th>
+            <th>Ingredients</th><th>Step</th><th>Minutes</th>
             <th class="ctl-h"><span class="sr">Actions</span></th>
           </tr>
         </thead>
@@ -256,7 +324,12 @@
               <tr class="page-band"><th colspan="4">{page.title || 'Untitled'}</th></tr>
             {/if}
             {#each PHASES as phase (phase)}
-              <tr class="phase-band {phase}"><th colspan="4">{PHASE_NAMES[phase]}</th></tr>
+              <tr class="phase-band {phase}">
+                <th colspan="4">
+                  {PHASE_NAMES[phase]}
+                  <span class="band-note">{phase === 'cook' ? 'time required for each step' : 'time optional'}</span>
+                </th>
+              </tr>
               {#each page.rows.filter((r) => r.phase === phase) as row (row.id)}
                 <tr>
                   {#if row.auto}
@@ -295,7 +368,16 @@
                     <td class="wide"><input bind:value={row.action} aria-label="Step" /></td>
                   {/if}
                   <td class="tiny">
-                    <input type="number" min="0" step="0.5" inputmode="decimal" bind:value={row.minutes} aria-label="Minutes" />
+                    <input
+                      type="number"
+                      min="0.5"
+                      step="0.5"
+                      inputmode="decimal"
+                      bind:value={row.minutes}
+                      required={phase === 'cook'}
+                      class:need={phase === 'cook' && !(Number(row.minutes) > 0)}
+                      aria-label={phase === 'cook' ? 'Minutes (required)' : 'Minutes (optional)'}
+                    />
                   </td>
                   <td class="ctl">
                     <button onclick={() => moveStep(page, row, -1)} aria-label="Move up">↑</button>
@@ -365,6 +447,7 @@
 
   <footer class="foot">
     <p class="hint">Changes are saved on this device.</p>
+    <button class="quiet" onclick={download}>Download recipe (.json)</button>
     {#if isSample}
       <button class="quiet" onclick={finishReset} disabled={!library.isEdited(recipe.id)}>
         {confirming ? 'Tap again to reset to the original' : 'Reset to original'}
@@ -500,7 +583,7 @@
   }
 
   table.ings {
-    min-width: 760px;
+    min-width: 830px;
   }
 
   table.steps {
@@ -585,6 +668,64 @@
     border-bottom: 2px solid var(--ink-soft);
   }
 
+  .band-note {
+    margin-left: 8px;
+    font-size: 0.8rem;
+    font-style: italic;
+    letter-spacing: 0;
+    font-variant-caps: normal;
+    font-weight: 400;
+  }
+
+  .warn {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--margin);
+    border-radius: 6px;
+    color: var(--margin);
+    font-size: 0.95rem;
+  }
+
+  input.need {
+    border-bottom: 2px solid var(--margin);
+    background: color-mix(in srgb, var(--margin) 10%, transparent);
+  }
+
+  /* A cell merged down several rows: the text box sits at the top, the merge buttons beside it. */
+  .cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .cell input {
+    flex: 1;
+  }
+
+  .join {
+    flex: none;
+    font: inherit;
+    width: 28px;
+    height: 32px;
+    margin-top: 4px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .join:hover:not(:disabled) {
+    color: var(--pen);
+    border-color: var(--pen);
+  }
+
+  .join:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
   .add-row td {
     border-bottom: none;
     padding: 6px 6px 2px;
@@ -607,7 +748,7 @@
 
   .act {
     width: 22%;
-    min-width: 150px;
+    min-width: 190px;
   }
 
   .ctl-h {

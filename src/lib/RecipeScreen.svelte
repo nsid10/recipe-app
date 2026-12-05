@@ -27,8 +27,12 @@
     if (better) pageId = better.id
   })
 
-  let usesPages = $derived(
-    route.mode === 'prep' || route.mode === 'cook' || (route.mode === 'view' && route.sub === 'cards'),
+  // Card view shows every page, one after the other. Prep and Cook show one page at a time.
+  let usesPages = $derived(route.mode === 'prep' || route.mode === 'cook')
+  let cardPages = $derived(
+    recipe.pages
+      .map((p) => ({ page: p, prep: rowsFor(p, 'prep'), cook: rowsFor(p, 'cook') }))
+      .filter((p) => p.prep.length || p.cook.length),
   )
   let showPageTabs = $derived(usesPages && recipe.pages.length > 1)
   let contentKey = $derived(`${route.mode}-${route.sub}-${usesPages ? page?.id : ''}`)
@@ -75,15 +79,17 @@
       <FullRecipe {recipe} />
     {:else if route.mode === 'view'}
       <div class="stack">
-        {#if prepRows.length}
-          <CardSheet title="Prep" rows={prepRows} {lookup} recipeId={recipe.id} />
-        {/if}
-        {#if cookRows.length}
-          <CardSheet title="Cook" rows={cookRows} {lookup} recipeId={recipe.id} />
-        {/if}
-        {#if !prepRows.length && !cookRows.length}
-          <p class="empty">No card steps on this page yet. Add them in Edit.</p>
-        {/if}
+        {#each cardPages as group (group.page.id)}
+          {#if recipe.pages.length > 1}<h2 class="page-title cap">{group.page.title || 'Untitled'}</h2>{/if}
+          {#if group.prep.length}
+            <CardSheet title="Prep" rows={group.prep} {lookup} recipeId={recipe.id} />
+          {/if}
+          {#if group.cook.length}
+            <CardSheet title="Cook" rows={group.cook} {lookup} recipeId={recipe.id} />
+          {/if}
+        {:else}
+          <p class="empty">No card steps yet. Add them in Edit.</p>
+        {/each}
       </div>
     {:else if route.mode === 'prep'}
       {#if prepRows.length}
@@ -207,6 +213,12 @@
   .stack {
     display: grid;
     gap: 20px;
+  }
+
+  .page-title {
+    margin: 10px 2px 0;
+    font-size: 1rem;
+    color: var(--ink-soft);
   }
 
   .empty {

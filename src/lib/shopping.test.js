@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { consolidate, normalizeName, parseAmount } from './shopping.js'
-import { allIngredients, normalizeRecipe, syncRows } from './cards.js'
+import { allIngredients, normalizeRecipe, syncRows, mergeWithNext, splitLast, naturalOrder, cookStepsWithoutTime } from './cards.js'
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../recipes/${name}.json`, import.meta.url), 'utf8'))
 
@@ -81,34 +81,69 @@ test('Butter Chicken has one ingredient stack per page', () => {
   assert.equal(pages.length, 2)
   assert.equal(pages[0].ingredients.length, 9)
   assert.equal(pages[1].ingredients.length, 14)
+  assert.equal(pages[0].ingredients[2].prepJoin, true) // the marinade cells are merged into one step
 })
 
-test('syncRows builds steps from prep and cook text, keeping minutes and manual rows', () => {
+const ing = (id, prep = '', cook = '', extra = {}) => ({ id, amount: '1', name: id, prep, cook, ...extra })
+
+test('merged cells make one step; unmerged cells make their own', () => {
   const page = {
-    ingredients: [
-      { id: 'a', amount: '1', name: 'onion', prep: 'Slice', cook: 'Fry' },
-      { id: 'b', amount: '1', name: 'garlic', prep: '', cook: ' fry ' },
-      { id: 'c', amount: '1', name: 'salt', prep: '', cook: '' },
-    ],
+    ingredients: [ing('a', 'Slice', 'Fry'), ing('b', '', '', { cookJoin: true }), ing('c', '', 'Boil')],
     rows: [{ id: 'hand', phase: 'cook', ingredientIds: [], label: 'Pan', action: 'Heat', minutes: 2 }],
   }
   page.rows = syncRows(page)
-  const summary = (phase) =>
-    page.rows.filter((r) => r.phase === phase).map((r) => [r.ingredientIds.join(), !!r.auto])
-  assert.deepEqual(summary('prep'), [['a', true]])
-  // The same text, ignoring case and spaces, is one step. A new first step goes ahead of manual rows.
-  assert.deepEqual(summary('cook'), [['a,b', true], ['', false]])
-  const fry = page.rows.find((r) => r.auto && r.phase === 'cook')
+  const cook = page.rows.filter((r) => r.phase === 'cook')
+  assert.deepEqual(cook.map((r) => [r.ingredientIds.join(), r.action, !!r.auto]), [
+    ['a,b', 'Fry', true],
+    ['c', 'Boil', true],
+    ['', 'Heat', false],
+  ])
+  assert.equal(page.rows.filter((r) => r.phase === 'prep').length, 1)
+})
+
+test('merging and splitting cells keeps minutes and removes empty steps', () => {
+  const page = { ingredients: [ing('a', '', 'Fry'), ing('b', '', 'Boil'), ing('c')], rows: [] }
+  page.rows = syncRows(page)
+  const fry = page.rows.find((r) => r.action === 'Fry')
   fry.minutes = 6
-  page.ingredients[1].cook = 'Fry gently'
+
+  mergeWithNext(page.ingredients, 0, 'cook') // a absorbs b; "Fry" wins
   page.rows = syncRows(page)
-  assert.equal(page.rows.find((r) => r.id === fry.id).minutes, 6) // kept by the shared ingredient
-  assert.equal(page.rows.filter((r) => r.auto && r.phase === 'cook').length, 2)
-  page.ingredients[0].cook = ''
-  page.ingredients[1].cook = ''
+  assert.deepEqual(page.rows.map((r) => r.ingredientIds.join()), ['a,b'])
+  assert.equal(page.rows[0].minutes, 6)
+  assert.equal(page.ingredients[1].cook, '')
+
+  mergeWithNext(page.ingredients, 1, 'cook') // merging anywhere in a run extends it
+  assert.equal(page.ingredients[2].cookJoin, true)
+
+  splitLast(page.ingredients, 0, 'cook')
   page.rows = syncRows(page)
-  assert.deepEqual(page.rows.map((r) => r.id).filter((id) => id === 'hand'), ['hand'])
-  assert.equal(page.rows.filter((r) => r.phase === 'cook').length, 1)
+  assert.deepEqual(page.rows.map((r) => [r.ingredientIds.join(), r.action]), [['a,b', 'Fry'], ['c', 'Fry']])
+})
+
+test('a custom step order lasts until the ingredient table changes', () => {
+  const page = { ingredients: [ing('a', 'One'), ing('b', 'Two'), ing('c', 'Three')], rows: [] }
+  page.rows = syncRows(page)
+  assert.deepEqual(page.rows.map((r) => r.action), ['One', 'Two', 'Three'])
+
+  ;[page.rows[0], page.rows[2]] = [page.rows[2], page.rows[0]]
+  page.customOrder = true
+  page.ingredients[1].prep = 'Two!' // editing an action keeps the order
+  page.rows = syncRows(page)
+  assert.deepEqual(page.rows.map((r) => r.action), ['Three', 'Two!', 'One'])
+
+  page.ingredients.push(ing('d', 'Four')) // changing the table puts the order back
+  page.rows = syncRows(page, true)
+  assert.deepEqual(page.rows.map((r) => r.action), ['One', 'Two!', 'Three', 'Four'])
+  assert.equal(page.customOrder, false)
+  assert.deepEqual(naturalOrder(page.rows, page).map((r) => r.action), ['One', 'Two!', 'Three', 'Four'])
+})
+
+test('every cook step in the samples has a time', () => {
+  for (const name of ['chicken-massaman', 'butter-chicken', 'creamy-tomato-soup']) {
+    assert.deepEqual(cookStepsWithoutTime(load(name)).map((r) => r.id), [], name)
+  }
+  assert.equal(cookStepsWithoutTime({ pages: [{ rows: [{ phase: 'cook', minutes: null }, { phase: 'prep', minutes: null }] }] }).length, 1)
 })
 
 test('recipes saved with one ingredient list move to pages', () => {
@@ -130,5 +165,6 @@ test('recipes saved with one ingredient list move to pages', () => {
   assert.deepEqual(next.pages[1].ingredients.map((i) => i.id), ['b'])
   assert.equal(next.pages[1].rows[0].auto, undefined) // uses an ingredient from another page: stays manual
   assert.equal(next.pages[1].rows[0].minutes, 5)
+  assert.equal(next.version, 2)
   assert.equal(normalizeRecipe(next), next)
 })

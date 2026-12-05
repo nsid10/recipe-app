@@ -2,14 +2,18 @@
 // Later the same shape can be loaded from the database instead.
 //
 // Recipe shape:
-//   id, title, servings, equipment[]
+//   id, title, version (2), servings, equipment[]
 //   instructions[] { id, section, text }          the full text, as written in the source recipe
 //   pages[]        { id, title, ingredients[], rows[] }   one ingredient stack and its card steps
-//     ingredients[] { id, amount, name, prep, cook }       prep and cook are short actions, may be empty
+//     ingredients[] { id, amount, name, prep, cook, prepJoin?, cookJoin? }
+//                  prep and cook are short actions, may be empty. prepJoin/cookJoin merge the cell into the
+//                  one above, so a run of merged cells is one card step.
 //     rows[]       { id, phase, ingredientIds[], label, action, minutes, auto? }
-//                  auto rows are built from the ingredients' prep and cook text (see cards.js)
+//                  auto rows are built from the ingredients' prep and cook text (see cards.js).
+//                  Cook rows must have minutes (they become timers); prep minutes are optional.
+//     page.customOrder is true after steps were reordered by hand; ingredient changes reset it.
 //   notes[]
-import { allIngredients, newId } from './cards.js'
+import { allIngredients, newId, VERSION } from './cards.js'
 
 const modules = import.meta.glob('../recipes/*.json', { eager: true, import: 'default' })
 
@@ -31,6 +35,7 @@ export function blankRecipe() {
   return {
     id: newId('recipe'),
     title: 'New recipe',
+    version: VERSION,
     servings: 4,
     equipment: [],
     instructions: [],

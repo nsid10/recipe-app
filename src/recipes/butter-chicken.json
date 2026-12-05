@@ -1,6 +1,7 @@
 {
   "id": "butter-chicken",
   "title": "Butter Chicken",
+  "version": 2,
   "servings": 6,
   "equipment": ["Dutch Oven", "Blender"],
   "instructions": [
@@ -21,13 +22,13 @@
       "ingredients": [
         { "id": "chicken", "amount": "28 oz (800g)", "name": "boneless and skinless chicken thighs or breasts", "prep": "Cut into 1 inch cubes", "cook": "" },
         { "id": "yogurt", "amount": "0.5 cup", "name": "plain yogurt", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" },
-        { "id": "garlic-m", "amount": "1.5 Tbsp", "name": "minced garlic", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" },
-        { "id": "ginger-m", "amount": "1 Tbsp", "name": "minced ginger", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" },
-        { "id": "garam-m", "amount": "2 tsp", "name": "garam masala", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" },
-        { "id": "turmeric", "amount": "1 tsp", "name": "turmeric", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" },
-        { "id": "cumin-m", "amount": "1 tsp", "name": "ground cumin", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" },
-        { "id": "chili-m", "amount": "1 tsp", "name": "red chili powder", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" },
-        { "id": "salt-m", "amount": "1 tsp", "name": "salt", "prep": "Combine with the chicken; marinate 30 min to overnight", "cook": "" }
+        { "id": "garlic-m", "amount": "1.5 Tbsp", "name": "minced garlic", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "ginger-m", "amount": "1 Tbsp", "name": "minced ginger", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "garam-m", "amount": "2 tsp", "name": "garam masala", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "turmeric", "amount": "1 tsp", "name": "turmeric", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "cumin-m", "amount": "1 tsp", "name": "ground cumin", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "chili-m", "amount": "1 tsp", "name": "red chili powder", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "salt-m", "amount": "1 tsp", "name": "salt", "prep": "", "cook": "", "prepJoin": true }
       ],
       "rows": [
         { "id": "m1", "phase": "prep", "ingredientIds": ["chicken"], "label": "", "action": "Cut into 1 inch cubes", "minutes": null, "auto": true },
@@ -40,15 +41,15 @@
       "ingredients": [
         { "id": "oil", "amount": "2 Tbsp", "name": "olive oil", "prep": "", "cook": "" },
         { "id": "ghee", "amount": "2 Tbsp", "name": "ghee", "prep": "", "cook": "Fry until sweating" },
-        { "id": "onion", "amount": "1", "name": "large onion", "prep": "Thinly slice", "cook": "Fry until sweating" },
+        { "id": "onion", "amount": "1", "name": "large onion", "prep": "Thinly slice", "cook": "", "cookJoin": true },
         { "id": "cumin-s", "amount": "1.5 tsp", "name": "ground cumin", "prep": "", "cook": "Saute garlic and ginger, then add spices" },
-        { "id": "garlic-s", "amount": "1.5 Tbsp", "name": "minced garlic", "prep": "", "cook": "Saute garlic and ginger, then add spices" },
-        { "id": "ginger-s", "amount": "1 Tbsp", "name": "minced ginger", "prep": "", "cook": "Saute garlic and ginger, then add spices" },
-        { "id": "garam-s", "amount": "1.5 tsp", "name": "garam masala", "prep": "", "cook": "Saute garlic and ginger, then add spices" },
-        { "id": "coriander", "amount": "1 tsp", "name": "ground coriander", "prep": "", "cook": "Saute garlic and ginger, then add spices" },
+        { "id": "garlic-s", "amount": "1.5 Tbsp", "name": "minced garlic", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "ginger-s", "amount": "1 Tbsp", "name": "minced ginger", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "garam-s", "amount": "1.5 tsp", "name": "garam masala", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "coriander", "amount": "1 tsp", "name": "ground coriander", "prep": "", "cook": "", "cookJoin": true },
         { "id": "tomatoes", "amount": "14 oz (400 g)", "name": "crushed tomatoes", "prep": "", "cook": "Simmer until thick and deep red" },
-        { "id": "chili-s", "amount": "1 tsp", "name": "red chili powder", "prep": "", "cook": "Simmer until thick and deep red" },
-        { "id": "salt-s", "amount": "1.25 tsp", "name": "salt", "prep": "", "cook": "Simmer until thick and deep red" },
+        { "id": "chili-s", "amount": "1 tsp", "name": "red chili powder", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "salt-s", "amount": "1.25 tsp", "name": "salt", "prep": "", "cook": "", "cookJoin": true },
         { "id": "cream", "amount": "1 cup", "name": "heavy or thickened cream", "prep": "", "cook": "" },
         { "id": "sugar", "amount": "1 Tbsp", "name": "sugar", "prep": "", "cook": "" },
         { "id": "methi", "amount": "1 tsp", "name": "kasoori methi (or dried fenugreek leaves)", "prep": "", "cook": "" }
@@ -59,7 +60,7 @@
         { "id": "c2", "phase": "cook", "ingredientIds": ["ghee", "onion"], "label": "", "action": "Fry until sweating", "minutes": 6, "auto": true },
         { "id": "c3", "phase": "cook", "ingredientIds": ["cumin-s", "garlic-s", "ginger-s", "garam-s", "coriander"], "label": "", "action": "Saute garlic and ginger, then add spices", "minutes": 1, "auto": true },
         { "id": "c4", "phase": "cook", "ingredientIds": ["tomatoes", "chili-s", "salt-s"], "label": "", "action": "Simmer until thick and deep red", "minutes": 15, "auto": true },
-        { "id": "c5", "phase": "cook", "ingredientIds": [], "label": "The sauce", "action": "Blend until smooth", "minutes": null },
+        { "id": "c5", "phase": "cook", "ingredientIds": [], "label": "The sauce", "action": "Blend until smooth", "minutes": 2 },
         { "id": "c6", "phase": "cook", "ingredientIds": ["cream", "sugar", "methi", "chicken"], "label": "", "action": "Stir in, add chicken, cook until bubbling", "minutes": 10 }
       ]
     }

@@ -1,6 +1,7 @@
 {
   "id": "creamy-tomato-soup",
   "title": "Creamy Tomato Soup",
+  "version": 2,
   "servings": 6,
   "equipment": ["Dutch Oven", "Blender"],
   "instructions": [
@@ -19,25 +20,25 @@
       "ingredients": [
         { "id": "oil", "amount": "2 Tbsp", "name": "olive oil", "prep": "", "cook": "Heat over medium-high" },
         { "id": "garlic", "amount": "1 Tbsp", "name": "minced garlic", "prep": "", "cook": "Cook until translucent" },
-        { "id": "onion", "amount": "1", "name": "large yellow onion diced", "prep": "", "cook": "Cook until translucent" },
+        { "id": "onion", "amount": "1", "name": "large yellow onion diced", "prep": "", "cook": "", "cookJoin": true },
         { "id": "tomatoes", "amount": "28 oz", "name": "tomatoes, diced or finely cut", "prep": "", "cook": "Add, season, bring to a low simmer" },
-        { "id": "stock", "amount": "1 cup", "name": "vegetable stock", "prep": "", "cook": "Add, season, bring to a low simmer" },
-        { "id": "sugar", "amount": "2 Tbsp", "name": "sugar", "prep": "", "cook": "Add, season, bring to a low simmer" },
-        { "id": "oregano", "amount": "1 tsp", "name": "dried oregano", "prep": "", "cook": "Add, season, bring to a low simmer" },
-        { "id": "basil", "amount": "1 tsp", "name": "dried basil", "prep": "", "cook": "Add, season, bring to a low simmer" },
+        { "id": "stock", "amount": "1 cup", "name": "vegetable stock", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "sugar", "amount": "2 Tbsp", "name": "sugar", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "oregano", "amount": "1 tsp", "name": "dried oregano", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "basil", "amount": "1 tsp", "name": "dried basil", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "salt", "amount": "0.5 tsp", "name": "kosher salt", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "pepper", "amount": "0.5 tsp", "name": "ground black pepper", "prep": "", "cook": "", "cookJoin": true },
         { "id": "cream", "amount": "1 cup", "name": "half and half or heavy cream", "prep": "", "cook": "Stir in, season to taste" },
-        { "id": "salt", "amount": "0.5 tsp", "name": "kosher salt", "prep": "", "cook": "Add, season, bring to a low simmer" },
-        { "id": "pepper", "amount": "0.5 tsp", "name": "ground black pepper", "prep": "", "cook": "Add, season, bring to a low simmer" },
         { "id": "croutons", "amount": "", "name": "Croutons", "prep": "", "cook": "Serve with french bread" }
       ],
       "rows": [
-        { "id": "c1", "phase": "cook", "ingredientIds": ["oil"], "label": "", "action": "Heat over medium-high", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil"], "label": "", "action": "Heat over medium-high", "minutes": 2, "auto": true },
         { "id": "c2", "phase": "cook", "ingredientIds": ["garlic", "onion"], "label": "", "action": "Cook until translucent", "minutes": 8, "auto": true },
-        { "id": "c3", "phase": "cook", "ingredientIds": ["tomatoes", "stock", "sugar", "oregano", "basil", "salt", "pepper"], "label": "", "action": "Add, season, bring to a low simmer", "minutes": null, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["tomatoes", "stock", "sugar", "oregano", "basil", "salt", "pepper"], "label": "", "action": "Add, season, bring to a low simmer", "minutes": 3, "auto": true },
         { "id": "c4", "phase": "cook", "ingredientIds": [], "label": "The soup", "action": "Simmer uncovered until thick", "minutes": 12 },
-        { "id": "c5", "phase": "cook", "ingredientIds": ["cream"], "label": "", "action": "Stir in, season to taste", "minutes": null, "auto": true },
-        { "id": "c6", "phase": "cook", "ingredientIds": [], "label": "The soup", "action": "Blend until smooth", "minutes": null },
-        { "id": "c7", "phase": "cook", "ingredientIds": ["croutons"], "label": "", "action": "Serve with french bread", "minutes": null, "auto": true }
+        { "id": "c5", "phase": "cook", "ingredientIds": ["cream"], "label": "", "action": "Stir in, season to taste", "minutes": 1, "auto": true },
+        { "id": "c6", "phase": "cook", "ingredientIds": [], "label": "The soup", "action": "Blend until smooth", "minutes": 2 },
+        { "id": "c7", "phase": "cook", "ingredientIds": ["croutons"], "label": "", "action": "Serve with french bread", "minutes": 1, "auto": true }
       ]
     }
   ],

@@ -1,6 +1,8 @@
 # Recipe App
 
-Copyright (c) 2026 Nahian Siddique. All rights reserved. This project is proprietary; see [LICENSE](LICENSE).
+Copyright (c) 2026 Nahian Siddique. Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for personal and other noncommercial use, not for commercial use.
+
+The license covers the app's code and design only. The recipes in `src/recipes/` are sample content, not part of the software, and are not licensed under these terms; any rights in them stay with their respective owners.
 
 A phone-first recipe book. Each recipe can be read in full, or as short-hand cards for prepping and cooking. It is built with Svelte and Vite; recipe storage in a database is planned for later.
 

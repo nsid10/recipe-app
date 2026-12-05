@@ -1,0 +1,112 @@
+{
+  "id": "butter-chicken",
+  "title": "Butter Chicken",
+  "servings": 6,
+  "equipment": ["Large skillet or pot", "Blender"],
+  "ingredients": [
+    { "id": "chicken", "name": "boneless, skinless chicken thighs or breasts", "amount": "28 oz (800 g)", "group": "Marinade" },
+    { "id": "yogurt", "name": "plain yogurt", "amount": "0.5 cup", "group": "Marinade" },
+    { "id": "garlic-m", "name": "garlic, minced", "amount": "1.5 Tbsp", "group": "Marinade" },
+    { "id": "ginger-m", "name": "ginger, minced", "amount": "1 Tbsp", "group": "Marinade" },
+    { "id": "garam-m", "name": "garam masala", "amount": "2 tsp", "group": "Marinade" },
+    { "id": "turmeric", "name": "turmeric", "amount": "1 tsp", "group": "Marinade" },
+    { "id": "cumin-m", "name": "ground cumin", "amount": "1 tsp", "group": "Marinade" },
+    { "id": "chili-m", "name": "red chili powder", "amount": "1 tsp", "group": "Marinade" },
+    { "id": "salt-m", "name": "salt", "amount": "1 tsp", "group": "Marinade" },
+    { "id": "oil", "name": "olive oil", "amount": "2 Tbsp", "group": "Sauce" },
+    { "id": "ghee", "name": "ghee", "amount": "2 Tbsp", "group": "Sauce" },
+    { "id": "onion", "name": "large onion, sliced or chopped", "amount": "1", "group": "Sauce" },
+    { "id": "cumin-s", "name": "ground cumin", "amount": "1.5 tsp", "group": "Sauce" },
+    { "id": "garlic-s", "name": "garlic, minced", "amount": "1.5 Tbsp", "group": "Sauce" },
+    { "id": "ginger-s", "name": "ginger, minced or finely grated", "amount": "1 Tbsp", "group": "Sauce" },
+    { "id": "garam-s", "name": "garam masala", "amount": "1.5 tsp", "group": "Sauce" },
+    { "id": "coriander", "name": "ground coriander", "amount": "1 tsp", "group": "Sauce" },
+    { "id": "tomatoes", "name": "crushed tomatoes", "amount": "14 oz (400 g)", "group": "Sauce" },
+    { "id": "chili-s", "name": "red chili powder", "amount": "1 tsp", "group": "Sauce" },
+    { "id": "salt-s", "name": "salt", "amount": "1.25 tsp", "group": "Sauce" },
+    { "id": "cream", "name": "heavy or thickened cream", "amount": "1 cup", "group": "Sauce" },
+    { "id": "sugar", "name": "sugar", "amount": "1 Tbsp", "group": "Sauce" },
+    { "id": "methi", "name": "kasoori methi (or dried fenugreek leaves)", "amount": "1 tsp", "group": "Sauce" }
+  ],
+  "pages": [
+    {
+      "id": "marinade",
+      "title": "Marinade",
+      "steps": [
+        {
+          "id": "prep-chicken",
+          "phase": "prep",
+          "text": "Cut chicken into 1 inch cubes.",
+          "ingredientIds": ["chicken"],
+          "minutes": null
+        },
+        {
+          "id": "prep-onion",
+          "phase": "prep",
+          "text": "Thinly slice the onion.",
+          "ingredientIds": ["onion"],
+          "minutes": null
+        },
+        {
+          "id": "prep-marinate",
+          "phase": "prep",
+          "text": "In a bowl, combine the chicken with all of the marinade ingredients. Let it marinate for 30 minutes to an hour, or overnight if time allows.",
+          "ingredientIds": ["chicken", "yogurt", "garlic-m", "ginger-m", "garam-m", "turmeric", "cumin-m", "chili-m", "salt-m"],
+          "minutes": 60
+        }
+      ]
+    },
+    {
+      "id": "cook",
+      "title": "Final cook",
+      "steps": [
+        {
+          "id": "cook-sear",
+          "phase": "cook",
+          "text": "Heat the oil in a large skillet or pot over medium-high heat. Don't crowd the pan. Fry the chicken until browned, about 3 minutes on each side. Set aside and keep warm; it finishes in the sauce.",
+          "ingredientIds": ["oil", "chicken"],
+          "minutes": 6
+        },
+        {
+          "id": "cook-onion",
+          "phase": "cook",
+          "text": "Heat the ghee in the same pan. Fry the onion until it starts to sweat, about 6 minutes, scraping up any browned bits from the bottom.",
+          "ingredientIds": ["ghee", "onion"],
+          "minutes": 6
+        },
+        {
+          "id": "cook-spices",
+          "phase": "cook",
+          "text": "Add the garlic and ginger and sauté for 1 minute until fragrant. Add the ground coriander, cumin and garam masala and cook for about 20 seconds, stirring.",
+          "ingredientIds": ["garlic-s", "ginger-s", "coriander", "cumin-s", "garam-s"],
+          "minutes": 1
+        },
+        {
+          "id": "cook-tomato",
+          "phase": "cook",
+          "text": "Add the crushed tomatoes, chili powder and salt. Simmer for 10-15 minutes, stirring, until the sauce thickens and turns a deep brown red.",
+          "ingredientIds": ["tomatoes", "chili-s", "salt-s"],
+          "minutes": 15
+        },
+        {
+          "id": "cook-blend",
+          "phase": "cook",
+          "text": "Remove from the heat and blend the sauce until smooth, in batches. Add up to 1/4 cup of water if it won't blend.",
+          "ingredientIds": [],
+          "minutes": null
+        },
+        {
+          "id": "cook-finish",
+          "phase": "cook",
+          "text": "Pour the sauce back into the pan. Stir in the cream, sugar and crushed kasoori methi. Add the chicken with its juices and cook for 8-10 minutes, until the chicken is cooked through and the sauce is thick and bubbling.",
+          "ingredientIds": ["cream", "sugar", "methi", "chicken"],
+          "minutes": 10
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Serve with rice and naan.",
+    "To thin the sauce, stir in a couple of tablespoons of ghee or butter at the end of cooking."
+  ]
+}

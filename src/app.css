@@ -1,0 +1,79 @@
+/* Flat Material 3 tokens. Light is the default; dark follows the system or the explicit data-theme. */
+:root {
+  --surface: #fdfbf7;
+  --surface-container: #f2eee6;
+  --on-surface: #1c1b19;
+  --on-surface-variant: #4d483f;
+  --outline: #7d776b;
+  --outline-variant: #d3ccbd;
+  --primary: #2f6148;
+  --primary-container: #c7ead2;
+  --on-primary-container: #072014;
+
+  color-scheme: light;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --surface: #161512;
+    --surface-container: #211f1b;
+    --on-surface: #ece8df;
+    --on-surface-variant: #c9c3b6;
+    --outline: #938d80;
+    --outline-variant: #4a463e;
+    --primary: #9fd4b3;
+    --primary-container: #1d4a33;
+    --on-primary-container: #c7ead2;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --surface: #161512;
+  --surface-container: #211f1b;
+  --on-surface: #ece8df;
+  --on-surface-variant: #c9c3b6;
+  --outline: #938d80;
+  --outline-variant: #4a463e;
+  --primary: #9fd4b3;
+  --primary-container: #1d4a33;
+  --on-primary-container: #c7ead2;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  min-height: 100svh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+  box-sizing: border-box;
+}
+
+#app {
+  width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

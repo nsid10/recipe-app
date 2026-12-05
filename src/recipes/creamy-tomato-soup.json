@@ -1,0 +1,80 @@
+{
+  "id": "creamy-tomato-soup",
+  "title": "Creamy Tomato Soup",
+  "servings": 6,
+  "equipment": ["Dutch oven", "Blender"],
+  "ingredients": [
+    { "id": "oil", "name": "olive oil", "amount": "2 Tbsp" },
+    { "id": "garlic", "name": "garlic, minced", "amount": "1 Tbsp" },
+    { "id": "onion", "name": "large yellow onion, diced", "amount": "1" },
+    { "id": "tomatoes", "name": "tomatoes, diced or finely cut, with juice", "amount": "28 oz" },
+    { "id": "stock", "name": "vegetable stock", "amount": "1 cup" },
+    { "id": "sugar", "name": "sugar", "amount": "2 Tbsp" },
+    { "id": "oregano", "name": "dried oregano", "amount": "1 tsp" },
+    { "id": "basil", "name": "dried basil", "amount": "1 tsp" },
+    { "id": "cream", "name": "half and half or heavy cream", "amount": "1 cup" },
+    { "id": "salt", "name": "kosher salt", "amount": "0.5 tsp" },
+    { "id": "pepper", "name": "ground black pepper", "amount": "0.5 tsp" },
+    { "id": "croutons", "name": "croutons", "amount": "to serve" }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "steps": [
+        {
+          "id": "cook-oil",
+          "phase": "cook",
+          "text": "In a Dutch oven, heat the olive oil over medium-high heat.",
+          "ingredientIds": ["oil"],
+          "minutes": null
+        },
+        {
+          "id": "cook-aromatics",
+          "phase": "cook",
+          "text": "Add the diced onion and garlic. Cook, stirring as needed, until the onion is translucent, about 5-8 minutes.",
+          "ingredientIds": ["onion", "garlic"],
+          "minutes": 8
+        },
+        {
+          "id": "cook-tomatoes",
+          "phase": "cook",
+          "text": "Add the tomatoes with their juice, the vegetable stock, oregano, basil and sugar. Season with salt and pepper, stir, and bring to a low simmer.",
+          "ingredientIds": ["tomatoes", "stock", "oregano", "basil", "sugar", "salt", "pepper"],
+          "minutes": null
+        },
+        {
+          "id": "cook-thicken",
+          "phase": "cook",
+          "text": "Cook uncovered for 12 minutes, or until it has thickened. Stir occasionally.",
+          "ingredientIds": [],
+          "minutes": 12
+        },
+        {
+          "id": "cook-cream",
+          "phase": "cook",
+          "text": "Add the half and half or heavy cream, then season to taste with salt and pepper.",
+          "ingredientIds": ["cream", "salt", "pepper"],
+          "minutes": null
+        },
+        {
+          "id": "cook-puree",
+          "phase": "cook",
+          "text": "Using a blender, puree the soup until there are no large chunks left.",
+          "ingredientIds": [],
+          "minutes": null
+        },
+        {
+          "id": "cook-serve",
+          "phase": "cook",
+          "text": "Serve immediately, garnished with croutons, with French bread on the side.",
+          "ingredientIds": ["croutons"],
+          "minutes": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Store in an airtight container in the fridge for up to 5 days."
+  ]
+}

@@ -7,7 +7,7 @@ A phone-first recipe app. Recipes show as cards, one per step, with Prep and Coo
 ## Layout
 
 - `index.html`, `src/`, `public/`: the Svelte + Vite app
-- `src/samples/`: sample recipes as JSON, one file per recipe (tracked by git)
+- `src/recipes/`: sample recipes as JSON, one file per recipe (tracked by git)
 - `recipes/`: recipe source files such as markdown (not tracked by git)
 - `.idea/`: planning notes (not tracked by git)
 

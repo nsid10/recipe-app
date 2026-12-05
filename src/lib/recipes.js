@@ -1,6 +1,6 @@
-// Sample recipes are JSON files in src/samples/. Each file is one recipe.
+// Sample recipes are JSON files in src/recipes/. Each file is one recipe.
 // Later the same shape can be loaded from the database instead.
-const modules = import.meta.glob('../samples/*.json', { eager: true, import: 'default' })
+const modules = import.meta.glob('../recipes/*.json', { eager: true, import: 'default' })
 
 export const recipes = Object.values(modules).sort((a, b) => a.title.localeCompare(b.title))
 

@@ -1,6 +1,11 @@
 <script>
   import { library } from './library.svelte.js'
   import { href, go } from './route.svelte.js'
+  import { downloadJson } from './download.js'
+
+  function downloadAll() {
+    downloadJson('recipes.json', $state.snapshot(library.list))
+  }
 
   function newRecipe() {
     go(library.create(), 'edit')
@@ -26,6 +31,7 @@
     {/each}
   </ol>
   <button class="new" onclick={newRecipe}>+ New recipe</button>
+  <button class="export" onclick={downloadAll}>Download all recipes (.json)</button>
 </nav>
 
 <style>
@@ -111,6 +117,23 @@
     color: var(--ink-soft);
   }
 
+  .export {
+    margin: 18px 0 0 8px;
+    font: inherit;
+    cursor: pointer;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 20px;
+  }
+
+  .export:hover {
+    color: var(--pen);
+    border-color: var(--pen);
+  }
+
   .new {
     margin-top: 18px;
     font: inherit;
@@ -123,6 +146,7 @@
     padding: 0 20px;
   }
 
+  .export:focus-visible,
   .new:focus-visible {
     outline: 2px solid var(--pen);
     outline-offset: 2px;

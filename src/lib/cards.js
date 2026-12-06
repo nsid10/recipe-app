@@ -144,9 +144,14 @@ export function allIngredients(recipe) {
   return recipe.pages.flatMap((page) => page.ingredients)
 }
 
-// Cook steps must have a time, because Cook turns it into a timer. Returns the rows that do not.
+// Every Cook step must have a time filled in, because Cook turns it into a timer. 0 means the step
+// needs no timer (for example "Add the chicken"). Returns the Cook rows that are still empty.
+export function hasTime(row) {
+  return row.minutes !== null && row.minutes !== '' && row.minutes !== undefined && Number(row.minutes) >= 0
+}
+
 export function cookStepsWithoutTime(recipe) {
-  return recipe.pages.flatMap((page) => page.rows.filter((row) => row.phase === 'cook' && !(Number(row.minutes) > 0)))
+  return recipe.pages.flatMap((page) => page.rows.filter((row) => row.phase === 'cook' && !hasTime(row)))
 }
 
 // Older saved recipes are brought up to the current shape:

@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { library } from './library.svelte.js'
   import { newId, allIngredients } from './recipes.js'
-  import { syncRows, runsOf, mergeWithNext, splitLast, cookStepsWithoutTime, PHASES } from './cards.js'
+  import { syncRows, runsOf, mergeWithNext, splitLast, cookStepsWithoutTime, hasTime, PHASES } from './cards.js'
   import { go } from './route.svelte.js'
   import { downloadJson } from './download.js'
 
@@ -300,7 +300,8 @@
     <h2 class="cap">Card steps</h2>
     <p class="hint">
       Built from the Prep and Cook actions above, page after page. Every Cook step needs a time, which becomes its
-      timer; a Prep time is optional. Reorder with the arrows. Changing the ingredient table puts steps back in its
+      timer (enter 0 if a step needs none); a Prep time is optional. Put ** around words to make them bold, and use
+      the B button to highlight a whole step. Reorder with the arrows. Changing the ingredient table puts steps back in its
       order. Steps you add yourself can use any ingredient, or none.
     </p>
     {#if missingTimes}
@@ -327,7 +328,7 @@
               <tr class="phase-band {phase}">
                 <th colspan="4">
                   {PHASE_NAMES[phase]}
-                  <span class="band-note">{phase === 'cook' ? 'time required for each step' : 'time optional'}</span>
+                  <span class="band-note">{phase === 'cook' ? 'time required, 0 for no timer' : 'time optional'}</span>
                 </th>
               </tr>
               {#each page.rows.filter((r) => r.phase === phase) as row (row.id)}
@@ -370,18 +371,26 @@
                   <td class="tiny">
                     <input
                       type="number"
-                      min="0.5"
+                      min="0"
                       step="0.5"
                       inputmode="decimal"
                       bind:value={row.minutes}
                       required={phase === 'cook'}
-                      class:need={phase === 'cook' && !(Number(row.minutes) > 0)}
+                      class:need={phase === 'cook' && !hasTime(row)}
                       aria-label={phase === 'cook' ? 'Minutes (required)' : 'Minutes (optional)'}
                     />
                   </td>
                   <td class="ctl">
                     <button onclick={() => moveStep(page, row, -1)} aria-label="Move up">↑</button>
                     <button onclick={() => moveStep(page, row, 1)} aria-label="Move down">↓</button>
+                    <button
+                      class="hl"
+                      class:on={row.highlight}
+                      onclick={() => (row.highlight = !row.highlight)}
+                      aria-pressed={!!row.highlight}
+                      aria-label="Highlight this step"
+                      title="Highlight this step"
+                    >B</button>
                     {#if !row.auto}
                       <button onclick={() => removeStep(page, row)} aria-label="Delete step">×</button>
                     {/if}
@@ -600,7 +609,22 @@
   }
 
   .c-ctl {
-    width: 116px;
+    width: 152px;
+  }
+
+  .steps .ctl {
+    width: 152px;
+    min-width: 152px;
+  }
+
+  .ctl button.hl {
+    font-weight: 800;
+  }
+
+  .ctl button.hl.on {
+    background: var(--pen);
+    border-color: var(--pen);
+    color: var(--paper);
   }
 
   table.text-table {

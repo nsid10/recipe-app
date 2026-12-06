@@ -1,11 +1,19 @@
 <script>
   import { formatMinutes } from './recipes.js'
+  import { scaleAmount, boldSegments } from './amounts.js'
+  import { timers } from './timers.svelte.js'
   import TimerButton from './TimerButton.svelte'
 
   // One whole card for a phase (Prep or Cook). Each step is a ruled row on the same card.
   // Ingredients sit at the upper left of a row and the action at the lower right.
-  let { title, rows, lookup, recipeId, timers = false } = $props()
+  // scale multiplies the ingredient amounts (Cook mode lets you pick 1/2, 1, 2 or 3 times).
+  let { title, rows, lookup, recipeId, timers: showTimers = false, scale = 1 } = $props()
 
+  let timedSteps = $derived(
+    rows.filter((row) => row.minutes > 0).map((row) => ({ key: `${recipeId}:${row.id}`, minutes: row.minutes })),
+  )
+  let sequence = $derived(timers.sequence)
+  let running = $derived(!!sequence && !sequence.finished)
   let totalMinutes = $derived(rows.reduce((sum, row) => sum + (row.minutes ?? 0), 0))
 </script>
 
@@ -17,16 +25,31 @@
     </p>
   </header>
 
+  {#if showTimers && timedSteps.length}
+    <div class="run">
+      {#if running}
+        <span class="run-text">Timer {sequence.index + 1} of {sequence.steps.length} running</span>
+        <button onclick={() => timers.stopSequence()}>Stop</button>
+      {:else if sequence?.finished}
+        <span class="run-text">All timers finished</span>
+        <button onclick={() => timers.startSequence(timedSteps)}>Start again</button>
+      {:else}
+        <span class="run-text">Run every timer one after the other</span>
+        <button class="go" onclick={() => timers.startSequence(timedSteps)}>Start cooking</button>
+      {/if}
+    </div>
+  {/if}
+
   <ol class="rows">
     {#each rows as row (row.id)}
-      <li class="row">
+      <li class="row" class:highlight={row.highlight} class:current={showTimers && timers.activeKey === `${recipeId}:${row.id}`}>
         <div class="left">
           {#if row.ingredientIds.length}
             <ul class="ings">
               {#each row.ingredientIds as id (id)}
                 {#if lookup[id]}
                   <li>
-                    {#if lookup[id].amount}<span class="amt">{lookup[id].amount}</span>{/if}
+                    {#if lookup[id].amount}<span class="amt">{scaleAmount(lookup[id].amount, scale)}</span>{/if}
                     {lookup[id].name}
                   </li>
                 {/if}
@@ -37,8 +60,10 @@
           {/if}
         </div>
         <div class="right">
-          <p class="action">{row.action}</p>
-          {#if timers && row.minutes}
+          <p class="action">
+            {#each boldSegments(row.action) as part}{#if part.bold}<strong>{part.text}</strong>{:else}{part.text}{/if}{/each}
+          </p>
+          {#if showTimers && row.minutes > 0}
             <TimerButton timerKey="{recipeId}:{row.id}" minutes={row.minutes} />
           {/if}
         </div>
@@ -135,6 +160,64 @@
     margin: 0;
     font-style: italic;
     color: var(--ink-soft);
+  }
+
+  .run {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--pen) 7%, transparent);
+  }
+
+  .run-text {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .run button {
+    font: inherit;
+    cursor: pointer;
+    min-height: 40px;
+    padding: 0 18px;
+    color: var(--pen);
+    background: transparent;
+    border: 1px solid var(--pen);
+    border-radius: 999px;
+  }
+
+  .run button.go {
+    background: var(--pen);
+    color: var(--paper);
+  }
+
+  .run button:focus-visible {
+    outline: 2px solid var(--pen);
+    outline-offset: 2px;
+  }
+
+  /* A step the sequence is waiting on. */
+  .row.current {
+    box-shadow: inset 4px 0 0 var(--pen);
+  }
+
+  /* A highlighted step stands out: tinted, with a bold action. */
+  .row.highlight {
+    background: color-mix(in srgb, var(--margin) 9%, transparent);
+  }
+
+  .row.highlight .action {
+    font-weight: 700;
+    font-style: normal;
+    color: var(--ink);
+  }
+
+  .action strong {
+    font-weight: 700;
+    font-style: normal;
   }
 
   .action {

@@ -3,6 +3,7 @@
   import { route, href } from './route.svelte.js'
   import { rowsFor, ingredientLookup } from './recipes.js'
   import { duration } from './motion.js'
+  import { scaleServings } from './amounts.js'
   import CardSheet from './CardSheet.svelte'
   import FullRecipe from './FullRecipe.svelte'
   import Shopping from './Shopping.svelte'
@@ -11,6 +12,9 @@
 
   let { recipe } = $props()
 
+  // Cook mode can scale the ingredient amounts from the recipe's own servings.
+  const SCALES = [0.5, 1, 2, 3]
+  let scale = $state(1)
   let pageId = $state(null)
   let page = $derived(recipe.pages.find((p) => p.id === pageId) ?? recipe.pages[0])
   let lookup = $derived(ingredientLookup(recipe))
@@ -101,7 +105,15 @@
       {/if}
     {:else if route.mode === 'cook'}
       {#if cookRows.length}
-        <CardSheet title="Cook" rows={cookRows} {lookup} recipeId={recipe.id} timers />
+        <div class="scale" role="group" aria-label="Servings">
+          <span class="scale-label">Makes {scaleServings(recipe.servings, scale)}</span>
+          {#each SCALES as option (option)}
+            <button aria-pressed={scale === option} onclick={() => (scale = option)}>
+              {option === 0.5 ? '½' : option}×
+            </button>
+          {/each}
+        </div>
+        <CardSheet title="Cook" rows={cookRows} {lookup} recipeId={recipe.id} timers {scale} />
       {:else}
         <p class="empty">
           No cook steps{recipe.pages.length > 1 ? ' on this page' : ''}.
@@ -213,6 +225,47 @@
   .stack {
     display: grid;
     gap: 20px;
+  }
+
+  .scale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .scale-label {
+    margin-right: auto;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+  }
+
+  .scale button {
+    font: inherit;
+    cursor: pointer;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--ink-soft);
+    border-radius: 999px;
+    min-height: 40px;
+    min-width: 52px;
+    padding: 0 14px;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .scale button[aria-pressed='true'] {
+    background: var(--pen);
+    border-color: var(--pen);
+    color: var(--paper);
+  }
+
+  .scale button:focus-visible {
+    outline: 2px solid var(--pen);
+    outline-offset: 2px;
   }
 
   .page-title {

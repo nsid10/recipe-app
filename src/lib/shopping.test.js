@@ -143,7 +143,9 @@ test('every cook step in the samples has a time', () => {
   for (const name of ['chicken-massaman', 'butter-chicken', 'creamy-tomato-soup']) {
     assert.deepEqual(cookStepsWithoutTime(load(name)).map((r) => r.id), [], name)
   }
-  assert.equal(cookStepsWithoutTime({ pages: [{ rows: [{ phase: 'cook', minutes: null }, { phase: 'prep', minutes: null }] }] }).length, 1)
+  // Empty is missing; 0 is a valid answer meaning "no timer"; prep never needs one.
+  const rows = [{ phase: 'cook', minutes: null }, { phase: 'cook', minutes: 0 }, { phase: 'cook', minutes: 3 }, { phase: 'prep', minutes: null }]
+  assert.equal(cookStepsWithoutTime({ pages: [{ rows }] }).length, 1)
 })
 
 test('recipes saved with one ingredient list move to pages', () => {

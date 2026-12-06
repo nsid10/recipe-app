@@ -16,6 +16,9 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "@fontsource-variable/source-serif-4": "^5.3.1"
   }
 }

@@ -1,24 +1,9 @@
 // Builds a consolidated shopping list from a recipe's ingredients.
 // The same ingredient listed in several places (for example garlic in a marinade and a sauce)
-// becomes one line with the amounts added together.
-
-const UNITS = {
-  tablespoon: 'Tbsp',
-  tablespoons: 'Tbsp',
-  tbsp: 'Tbsp',
-  teaspoon: 'tsp',
-  teaspoons: 'tsp',
-  tsp: 'tsp',
-  pound: 'pound',
-  pounds: 'pound',
-  lb: 'pound',
-  lbs: 'pound',
-  ounce: 'oz',
-  ounces: 'oz',
-  oz: 'oz',
-  cup: 'cup',
-  cups: 'cup',
-}
+// becomes one line with the amounts added together. Units are converted through the table in
+// units.js, so 1 Tbsp and 1 tsp add up to 4 tsp.
+import { scaleAmount } from './amounts.js'
+import { findUnit, unitByName, plainFractions, toNumber, tidyMeasure, LEADING } from './units.js'
 
 // Words that describe how an ingredient is prepared, not what it is.
 const DESCRIBERS = new Set([
@@ -26,17 +11,18 @@ const DESCRIBERS = new Set([
   'large', 'medium', 'small', 'fresh', 'dried', 'kosher', 'of',
 ])
 
-// "28 oz (800g)" -> { qty: 28, unit: 'oz', extra: '(800g)' }. No amount -> qty null.
+// "1 1/2 Tbsp" -> { qty: 1.5, unit: 'Tbsp', extra: '' }. No amount -> qty null.
+// A range such as "2-3 cloves" is not added up: it stays as text.
 export function parseAmount(amount) {
   const text = (amount ?? '').trim()
-  const match = text.match(/^(\d+(?:\.\d+)?)\s*([A-Za-z]+)?\s*(.*)$/)
-  if (!match) return { qty: null, unit: '', extra: text }
-  const qty = Number(match[1])
-  const rawUnit = match[2] ?? ''
-  const known = UNITS[rawUnit.toLowerCase()]
+  const match = plainFractions(text).match(LEADING)
+  if (!match || match[2]) return { qty: null, unit: '', extra: text }
+  const [, first, , word = '', tail] = match
+  const qty = toNumber(first)
+  const known = word ? findUnit(word) : null
   // An unknown word after the number (such as "large") is part of the name, not a unit.
-  if (rawUnit && !known) return { qty, unit: '', extra: `${rawUnit} ${match[3]}`.trim() }
-  return { qty, unit: known ?? '', extra: match[3].trim() }
+  if (word && !known) return { qty, unit: '', extra: `${word}${tail}`.trim() }
+  return { qty, unit: known?.name ?? '', extra: tail.trim() }
 }
 
 // "garlic, minced" and "minced garlic" both become "garlic".
@@ -67,20 +53,29 @@ export function consolidate(ingredients) {
     if (parsed.qty === null) {
       item.plain.push(parsed.extra)
     } else {
-      item.totals.set(parsed.unit, (item.totals.get(parsed.unit) ?? 0) + parsed.qty)
+      // Units of one kind (tsp, Tbsp, cup) are added in a common size; others are added per unit.
+      const unit = unitByName(parsed.unit)
+      const group = unit?.size ? unit.kind : parsed.unit
+      const entry = item.totals.get(group) ?? { base: 0, unit }
+      entry.base += parsed.qty * (unit?.size ?? 1)
+      item.totals.set(group, entry)
     }
   }
 
   return [...items.values()].map((item) => {
     const lines = item.parts.length
-    const sums = [...item.totals].map(([unit, qty]) => `${formatQty(qty)}${unit ? ` ${unit}` : ''}`)
+    const sums = [...item.totals].map(([group, { base, unit }]) => {
+      if (!unit?.size) return `${formatQty(base)}${group ? ` ${group}` : ''}`
+      const shown = tidyMeasure(base / unit.size, unit)
+      return `${formatQty(shown.value)} ${shown.unit.name}`
+    })
     let label = sums.join(' + ')
     if (!label) label = item.plain.find(Boolean) ?? ''
     // Keep a note such as "(800g)" only when nothing was merged into the line.
     if (lines === 1 && item.parts[0].extra && item.parts[0].qty !== null) {
       label = `${label} ${item.parts[0].extra}`
     }
-    const breakdown = lines > 1 ? item.parts.map((p) => p.raw).filter(Boolean) : []
+    const breakdown = lines > 1 ? item.parts.map((p) => scaleAmount(p.raw, 1)).filter(Boolean) : []
     return { key: item.key, name: item.name, label, lines, breakdown }
   })
 }

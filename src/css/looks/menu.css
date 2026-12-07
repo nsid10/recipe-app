@@ -1,0 +1,244 @@
+/* ---------------------------------------------------------------- Menu
+   A fine-dining menu: centred, a thin gold frame, spaced capitals, gold rules between courses. */
+:root[data-look='menu'] {
+  --serif: 'Cormorant Variable', 'Cormorant Garamond', Georgia, serif;
+  --display: 'Playfair Display Variable', Georgia, serif;
+  --desk: #efe6d2;
+  --paper: #fbf7ec;
+  --ink: #2a2220;
+  --ink-soft: #6c5f55;
+  --rule: rgba(140, 106, 43, 0.4);
+  --margin: #8c6a2b;
+  --pen: #7a1f2b;
+  --edge: #cdb98a;
+  --lift: 0 18px 30px -22px rgba(60, 40, 10, 0.6);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+:root[data-look='menu'][data-theme='dark'] {
+  --desk: #0d0b0a;
+  --paper: #171311;
+  --ink: #f0e5cf;
+  --ink-soft: #b6a78f;
+  --rule: rgba(201, 169, 97, 0.38);
+  --margin: #c9a961;
+  --pen: #dcc07d;
+  --edge: #4a3d22;
+  --lift: 0 18px 30px -22px rgba(0, 0, 0, 0.9);
+}
+
+:root[data-look='menu'] .paper,
+:root[data-look='menu'] .sheet {
+  border: 1px solid var(--margin);
+  border-radius: 2px;
+  outline: 1px solid var(--margin);
+  outline-offset: -7px;
+}
+
+:root[data-look='menu'] h1,
+:root[data-look='menu'] h2 {
+  font-family: var(--display);
+  text-align: center;
+}
+
+:root[data-look='menu'] h1 {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+:root[data-look='menu'] div.title,
+:root[data-look='menu'] .cover {
+  text-align: center;
+  padding-top: 14px;
+}
+
+:root[data-look='menu'] div.title::after,
+:root[data-look='menu'] .cover::after {
+  content: '';
+  display: block;
+  width: 140px;
+  height: 1px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--margin), transparent);
+}
+
+:root[data-look='menu'] .meta,
+:root[data-look='menu'] .eyebrow,
+:root[data-look='menu'] .serves {
+  text-align: center;
+  font-style: italic;
+}
+
+:root[data-look='menu'] .eyebrow {
+  letter-spacing: 0.3em;
+  color: var(--margin);
+}
+
+:root[data-look='menu'] h2,
+:root[data-look='menu'] .cap {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-variant-caps: normal;
+  color: var(--margin);
+  text-align: center;
+  border-bottom: 0;
+}
+
+:root[data-look='menu'] h2::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 10px auto 0;
+  background: var(--margin);
+}
+
+:root[data-look='menu'] h3 {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+:root[data-look='menu'] .page-title {
+  color: var(--margin);
+}
+
+/* Card steps: each course is centred, with a short gold rule between */
+:root[data-look='menu'] .sheet .head {
+  display: block;
+  text-align: center;
+  padding: 26px 26px 6px;
+  border-bottom: 0;
+}
+
+:root[data-look='menu'] .sheet .head h2::after {
+  display: none;
+}
+
+:root[data-look='menu'] .row {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  row-gap: 8px;
+  padding: 26px 30px;
+  border-top: 0;
+  background-image: linear-gradient(var(--margin), var(--margin));
+  background-repeat: no-repeat;
+  background-size: 44px 1px;
+  background-position: center top;
+}
+
+:root[data-look='menu'] .row:first-child {
+  background-image: none;
+}
+
+:root[data-look='menu'] .row .left,
+:root[data-look='menu'] .row .right {
+  align-self: center;
+  justify-self: center;
+  justify-items: center;
+  text-align: center;
+}
+
+:root[data-look='menu'] .row .ings {
+  font-size: 0.95rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  gap: 3px;
+}
+
+:root[data-look='menu'] .amt {
+  color: var(--margin);
+}
+
+:root[data-look='menu'] .row .action {
+  font-size: 1.35rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+:root[data-look='menu'] .row.highlight {
+  background-color: color-mix(in srgb, var(--margin) 11%, transparent);
+}
+
+:root[data-look='menu'] .row.highlight .action {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+:root[data-look='menu'] .run {
+  justify-content: center;
+  padding: 10px 26px;
+  background: transparent;
+}
+
+/* Full recipe */
+:root[data-look='menu'] article.page {
+  padding: 34px 30px 38px;
+  gap: 34px;
+}
+
+:root[data-look='menu'] .ingredients li {
+  text-align: center;
+  border-bottom: 0;
+  padding: 5px 0;
+  font-size: 1.15rem;
+}
+
+:root[data-look='menu'] .steps {
+  gap: 18px;
+  font-size: 1.15rem;
+}
+
+:root[data-look='menu'] .steps li::marker {
+  color: var(--margin);
+  font-family: var(--display);
+}
+
+:root[data-look='menu'] .notes {
+  text-align: center;
+  list-style: none;
+  padding: 0;
+}
+
+/* Contents */
+:root[data-look='menu'] .toc {
+  padding: 22px 30px 30px;
+}
+
+:root[data-look='menu'] .toc li {
+  border-bottom: 0;
+  padding: 12px 0 8px;
+}
+
+:root[data-look='menu'] .toc a {
+  font-size: 1.3rem;
+}
+
+:root[data-look='menu'] .leader {
+  border-bottom-color: var(--margin);
+  opacity: 0.7;
+}
+
+:root[data-look='menu'] .serves {
+  text-align: left;
+}
+
+/* Shopping */
+:root[data-look='menu'] .list {
+  padding: 30px 30px 34px;
+}
+
+:root[data-look='menu'] .items li {
+  font-size: 1.15rem;
+}
+
+:root[data-look='menu'] .bar {
+  border-top-color: var(--margin);
+}

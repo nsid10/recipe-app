@@ -1,5 +1,5 @@
 <script>
-  import { theme } from './theme.svelte.js'
+  import { theme } from '../state/theme.svelte.js'
 
   let dark = $derived(theme.current === 'dark')
 </script>

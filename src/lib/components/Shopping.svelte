@@ -1,6 +1,6 @@
 <script>
-  import { consolidate } from './shopping.js'
-  import { allIngredients } from './cards.js'
+  import { consolidate } from '../logic/shopping.js'
+  import { allIngredients } from '../logic/cards.js'
 
   let { recipe } = $props()
 

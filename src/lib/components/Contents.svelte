@@ -1,7 +1,7 @@
 <script>
-  import { library } from './library.svelte.js'
-  import { href, go } from './route.svelte.js'
-  import { downloadJson } from './download.js'
+  import { library } from '../state/library.svelte.js'
+  import { href, go } from '../state/route.svelte.js'
+  import { downloadJson } from '../logic/download.js'
 
   function downloadAll() {
     downloadJson('recipes.json', $state.snapshot(library.list))
@@ -26,7 +26,6 @@
           <span class="leader" aria-hidden="true"></span>
           <span class="page">{i + 1}</span>
         </a>
-        <span class="serves">Serves {recipe.servings}</span>
       </li>
     {/each}
   </ol>

@@ -21,7 +21,7 @@
       "ingredients": [
         { "id": "oil", "amount": "2 Tbsp", "name": "vegetable oil", "prep": "", "cook": "Fry paste on medium heat" },
         { "id": "paste", "amount": "4 oz", "name": "Massaman curry paste", "prep": "", "cook": "", "cookJoin": true },
-        { "id": "chicken", "amount": "1 pound", "name": "chicken", "prep": "Cut into 1 inch cubes", "cook": "Simmer until chicken is cooked" },
+        { "id": "chicken", "amount": "1 lbs", "name": "chicken", "prep": "Cut into 1 inch cubes", "cook": "Simmer until chicken is cooked" },
         { "id": "onion", "amount": "1", "name": "onion", "prep": "Thinly slice", "cook": "", "cookJoin": true },
         { "id": "potatoes", "amount": "3", "name": "medium potatoes", "prep": "Peel and dice", "cook": "Cover and simmer" },
         { "id": "carrots", "amount": "2", "name": "carrots", "prep": "Peel and slice", "cook": "", "cookJoin": true },

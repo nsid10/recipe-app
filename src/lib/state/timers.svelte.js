@@ -1,7 +1,7 @@
 // Countdown timers for cook steps. Each timer is keyed by recipe and row.
 // Timers store an end time, so they stay correct if the phone sleeps the tab for a while.
 // A finished timer plays a chime. "Start cooking" runs the Cook timers one after the other.
-import { playChime, unlockAudio } from './audio.js'
+import { playChime, unlockAudio } from '../logic/audio.js'
 
 export function formatClock(ms) {
   const totalSeconds = Math.ceil(ms / 1000)

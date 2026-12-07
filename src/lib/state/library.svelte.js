@@ -1,8 +1,8 @@
 // The recipe library: the bundled sample recipes plus any edits and new recipes.
 // Edits are kept in this browser's localStorage until recipes move to a database.
-import { samples, blankRecipe } from './recipes.js'
-import { normalizeRecipe } from './cards.js'
-import { normalizeAmount } from './units.js'
+import { samples, blankRecipe } from '../logic/recipes.js'
+import { normalizeRecipe } from '../logic/cards.js'
+import { normalizeAmount } from '../logic/units.js'
 
 const KEY = 'recipeApp.recipes.v1'
 

@@ -1,14 +1,14 @@
 <script>
   import { fly } from 'svelte/transition'
-  import { route } from './lib/route.svelte.js'
-  import { library } from './lib/library.svelte.js'
-  import { duration } from './lib/motion.js'
-  import Contents from './lib/Contents.svelte'
-  import RecipeScreen from './lib/RecipeScreen.svelte'
-  import ThemeToggle from './lib/ThemeToggle.svelte'
-  import LookToggle from './lib/LookToggle.svelte'
-  import { look } from './lib/look.svelte.js'
-  import { theme } from './lib/theme.svelte.js'
+  import { route } from './lib/state/route.svelte.js'
+  import { library } from './lib/state/library.svelte.js'
+  import { duration } from './lib/logic/motion.js'
+  import Contents from './lib/components/Contents.svelte'
+  import RecipeScreen from './lib/components/RecipeScreen.svelte'
+  import ThemeToggle from './lib/components/ThemeToggle.svelte'
+  import LookToggle from './lib/components/LookToggle.svelte'
+  import { look } from './lib/state/look.svelte.js'
+  import { theme } from './lib/state/theme.svelte.js'
 
   let recipe = $derived(route.id ? library.get(route.id) : null)
 

@@ -1,11 +1,11 @@
 <script>
   import { untrack } from 'svelte'
-  import { library } from './library.svelte.js'
-  import { newId, allIngredients } from './recipes.js'
-  import { syncRows, runsOf, mergeWithNext, splitLast, cookStepsWithoutTime, hasTime, PHASES } from './cards.js'
-  import { go } from './route.svelte.js'
-  import { normalizeAmount } from './units.js'
-  import { downloadJson } from './download.js'
+  import { library } from '../state/library.svelte.js'
+  import { newId, allIngredients } from '../logic/recipes.js'
+  import { syncRows, runsOf, mergeWithNext, splitLast, cookStepsWithoutTime, hasTime, PHASES } from '../logic/cards.js'
+  import { go } from '../state/route.svelte.js'
+  import { normalizeAmount } from '../logic/units.js'
+  import { downloadJson } from '../logic/download.js'
 
   let { recipe } = $props()
 

@@ -1,5 +1,5 @@
 <script>
-  import { timers, formatClock } from './timers.svelte.js'
+  import { timers, formatClock } from '../state/timers.svelte.js'
 
   let { timerKey, minutes } = $props()
 

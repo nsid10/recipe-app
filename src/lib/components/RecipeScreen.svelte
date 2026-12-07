@@ -1,9 +1,9 @@
 <script>
   import { fly } from 'svelte/transition'
-  import { route, href } from './route.svelte.js'
-  import { rowsFor, ingredientLookup } from './recipes.js'
-  import { duration } from './motion.js'
-  import { scaleServings } from './amounts.js'
+  import { route, href } from '../state/route.svelte.js'
+  import { rowsFor, ingredientLookup } from '../logic/recipes.js'
+  import { duration } from '../logic/motion.js'
+  import { scaleServings } from '../logic/amounts.js'
   import CardSheet from './CardSheet.svelte'
   import FullRecipe from './FullRecipe.svelte'
   import Shopping from './Shopping.svelte'

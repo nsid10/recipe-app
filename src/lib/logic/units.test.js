@@ -60,7 +60,7 @@ test('tidying picks the unit a cook would measure with', () => {
 
 test('every sample recipe already uses the table', async () => {
   const { readdirSync, readFileSync } = await import('node:fs')
-  const dir = new URL('../recipes/', import.meta.url)
+  const dir = new URL('../../recipes/', import.meta.url)
   for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
     const recipe = JSON.parse(readFileSync(new URL(file, dir), 'utf8'))
     for (const page of recipe.pages) {

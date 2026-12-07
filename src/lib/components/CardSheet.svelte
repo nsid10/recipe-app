@@ -1,7 +1,7 @@
 <script>
-  import { formatMinutes } from './recipes.js'
-  import { scaleAmount, boldSegments } from './amounts.js'
-  import { timers } from './timers.svelte.js'
+  import { formatMinutes } from '../logic/recipes.js'
+  import { scaleAmount, boldSegments } from '../logic/amounts.js'
+  import { timers } from '../state/timers.svelte.js'
   import TimerButton from './TimerButton.svelte'
 
   // One whole card for a phase (Prep or Cook). Each step is a ruled row on the same card.

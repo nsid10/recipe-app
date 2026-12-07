@@ -24,7 +24,7 @@ A recipe can have several pages (Butter Chicken has Marinade and Final cook). Pa
 - `recipes/`: recipe source files such as markdown (not tracked by git)
 - `.idea/`: planning notes (not tracked by git)
 
-A recipe file holds the full instructions (`instructions`) and the short-hand card rows (`pages[].rows`) separately. The shape is described at the top of `src/lib/recipes.js`.
+A recipe file holds the full instructions (`instructions`) and the short-hand card rows (`pages[].rows`) separately. The shape is described at the top of `src/lib/logic/recipes.js`.
 
 ## Running the app
 

@@ -15,7 +15,7 @@
 //   notes[]
 import { allIngredients, newId, VERSION } from './cards.js'
 
-const modules = import.meta.glob('../recipes/*.json', { eager: true, import: 'default' })
+const modules = import.meta.glob('../../recipes/*.json', { eager: true, import: 'default' })
 
 export const samples = Object.values(modules).sort((a, b) => a.title.localeCompare(b.title))
 

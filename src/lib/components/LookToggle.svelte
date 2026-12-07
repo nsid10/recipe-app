@@ -1,5 +1,5 @@
 <script>
-  import { look } from './look.svelte.js'
+  import { look } from '../state/look.svelte.js'
 </script>
 
 <button

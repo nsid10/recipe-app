@@ -1,7 +1,7 @@
 <script>
-  import { library } from './library.svelte.js'
-  import { href, go } from './route.svelte.js'
-  import { downloadJson } from './download.js'
+  import { library } from '../state/library.svelte.js'
+  import { href, go } from '../state/route.svelte.js'
+  import { downloadJson } from '../logic/download.js'
 
   function downloadAll() {
     downloadJson('recipes.json', $state.snapshot(library.list))

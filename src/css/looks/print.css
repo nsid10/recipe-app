@@ -1,0 +1,223 @@
+/* ---------------------------------------------------------------- Print
+   A letterpress cookbook page: lowercase titles, a dotted leader running from the item to its
+   italic note, no card edges, worn ink on titles and ingredients. */
+:root[data-look='print'] {
+  --serif: 'Cormorant Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
+  --desk: #f7f3ea;
+  --paper: #f7f3ea;
+  --ink: #2b2119;
+  --ink-soft: #6a5d50;
+  --rule: rgba(43, 33, 25, 0.28);
+  --margin: #2b2119;
+  --pen: #2b2119;
+  --edge: rgba(43, 33, 25, 0.3);
+  --lift: none;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+:root[data-look='print'][data-theme='dark'] {
+  --desk: #1a1713;
+  --paper: #1a1713;
+  --ink: #efe6d3;
+  --ink-soft: #a89c88;
+  --rule: rgba(239, 230, 211, 0.3);
+  --margin: #efe6d3;
+  --pen: #efe6d3;
+  --edge: rgba(239, 230, 211, 0.3);
+}
+
+:root[data-look='print'] .paper,
+:root[data-look='print'] .sheet {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+:root[data-look='print'] h1,
+:root[data-look='print'] h2,
+:root[data-look='print'] h3 {
+  text-transform: lowercase;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  font-weight: 600;
+  filter: url(#worn);
+}
+
+:root[data-look='print'] h1 {
+  font-size: 2.5rem;
+  line-height: 1.05;
+}
+
+:root[data-look='print'] h2,
+:root[data-look='print'] .cap {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-caps: normal;
+  text-transform: lowercase;
+  border-bottom: 0;
+}
+
+:root[data-look='print'] h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+:root[data-look='print'] .meta,
+:root[data-look='print'] .eyebrow,
+:root[data-look='print'] .serves,
+:root[data-look='print'] .back {
+  font-style: italic;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-look='print'] .eyebrow {
+  color: var(--ink-soft);
+}
+
+/* Card steps */
+:root[data-look='print'] .sheet .head {
+  display: block;
+  padding: 6px 0 4px;
+  border-bottom: 0;
+}
+
+:root[data-look='print'] .sheet .head .meta {
+  font-size: 1rem;
+}
+
+:root[data-look='print'] .row {
+  grid-template-columns: minmax(0, 1.5fr) minmax(14px, 0.2fr) minmax(0, 1fr);
+  column-gap: 8px;
+  padding: 18px 0;
+  border-top: 0;
+  font-size: 1.3rem;
+}
+
+:root[data-look='print'] .row::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 1.05em;
+  border-bottom: 2px dotted var(--ink);
+  opacity: 0.6;
+}
+
+:root[data-look='print'] .row .left {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+:root[data-look='print'] .row .right {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+}
+
+:root[data-look='print'] .row .ings {
+  filter: url(#worn);
+}
+
+:root[data-look='print'] .row .action {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+:root[data-look='print'] .amt {
+  font-weight: 600;
+}
+
+/* A highlighted step is marked like a highlighter pen. */
+:root[data-look='print'] .row.highlight {
+  background: transparent;
+}
+
+:root[data-look='print'] .row.highlight .action {
+  font-weight: 700;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, #e8c547 55%, transparent) 58%);
+}
+
+:root[data-look='print'] .row.current {
+  box-shadow: inset 3px 0 0 var(--ink);
+  padding-left: 12px;
+}
+
+:root[data-look='print'] .run {
+  background: transparent;
+  border-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Full recipe: the name, a leader, the amount in italics */
+:root[data-look='print'] .ingredients li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 0;
+  font-size: 1.3rem;
+}
+
+:root[data-look='print'] .ingredients li::after {
+  content: '';
+  order: 2;
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted var(--ink);
+  opacity: 0.55;
+  transform: translateY(-0.3em);
+}
+
+:root[data-look='print'] .ingredients .amt {
+  order: 3;
+  font-style: italic;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+:root[data-look='print'] .steps {
+  font-size: 1.25rem;
+}
+
+:root[data-look='print'] .steps li::marker {
+  color: var(--ink);
+}
+
+:root[data-look='print'] article.page {
+  padding: 8px 0 18px;
+}
+
+/* Contents */
+:root[data-look='print'] .toc li {
+  border-bottom: 0;
+  padding: 16px 0 6px;
+}
+
+:root[data-look='print'] .toc a {
+  font-size: 1.6rem;
+}
+
+:root[data-look='print'] div.title,
+:root[data-look='print'] .toc .title {
+  filter: url(#worn);
+}
+
+:root[data-look='print'] .toc .page {
+  font-style: italic;
+}
+
+/* Shopping */
+:root[data-look='print'] .items li {
+  border-bottom: 1px dotted var(--ink);
+  font-size: 1.25rem;
+}
+
+:root[data-look='print'] .sheet .head {
+  border-bottom: 0;
+}

@@ -16,9 +16,8 @@
     document.documentElement.dataset.theme = theme.current
   })
 
-  // Edit always keeps the plain card look; every other screen wears the chosen style.
   $effect(() => {
-    document.documentElement.dataset.look = route.mode === 'edit' && route.id ? 'card' : look.current.id
+    document.documentElement.dataset.look = look.current.id
   })
 
   $effect(() => {
@@ -26,7 +25,7 @@
   })
 </script>
 
-{#if !(route.mode === 'edit' && route.id)}<LookToggle />{/if}
+<LookToggle />
 <ThemeToggle />
 
 <!-- A new recipe opens like a turned page. Edits keep the same id, so they do not replay it. -->

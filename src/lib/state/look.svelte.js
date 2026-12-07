@@ -1,4 +1,4 @@
-// The reading style: how every screen except Edit is dressed. Kept on this device.
+// The reading style: how every screen is dressed, Edit included. Kept on this device.
 // index.html applies the saved choice before the page paints; App.svelte keeps it in step afterwards.
 const KEY = 'recipeApp.look'
 

@@ -51,10 +51,11 @@ test('tidying picks the unit a cook would measure with', () => {
   }
   assert.equal(t(3, 'tsp'), '1 Tbsp')
   assert.equal(t(4, 'tsp'), '4 tsp')
-  assert.equal(t(4, 'Tbsp'), '0.25 cup')
+  assert.equal(t(4, 'Tbsp'), '4 Tbsp')
+  assert.equal(t(4.5, 'Tbsp'), '0.25 cup')
   assert.equal(t(6, 'Tbsp'), '6 Tbsp')
   assert.equal(t(0.5, 'Tbsp'), '1.5 tsp')
-  assert.equal(t(16, 'cup'), '1 gallon')
+  assert.equal(t(1, 'cup'), '1 cup')
   assert.equal(t(28, 'oz'), '28 oz')
 })
 

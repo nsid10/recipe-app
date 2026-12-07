@@ -1,4 +1,5 @@
 <script>
+  import { scaleAmount } from '../logic/amounts.js'
   // The whole recipe as written: ingredients, instructions, notes. No short-hand.
   let { recipe } = $props()
 
@@ -32,7 +33,7 @@
       <ul class="ingredients">
         {#each group.items as ing (ing.id)}
           <li>
-            {#if ing.amount}<span class="amt">{ing.amount}</span>{/if}
+            {#if ing.amount}<span class="amt">{scaleAmount(ing.amount, 1)}</span>{/if}
             {ing.name}
           </li>
         {/each}

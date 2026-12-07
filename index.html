@@ -11,7 +11,7 @@
         var t = localStorage.getItem('recipeApp.theme')
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
         var l = localStorage.getItem('recipeApp.look')
-        if (/^(card|print|menu|spec)$/.test(l) && !/\/edit$/.test(location.hash)) document.documentElement.dataset.look = l
+        if (/^(card|print|menu|spec)$/.test(l)) document.documentElement.dataset.look = l
       } catch (e) {}
     </script>
   </head>

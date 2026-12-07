@@ -26,7 +26,6 @@
           <span class="leader" aria-hidden="true"></span>
           <span class="page">{i + 1}</span>
         </a>
-        <span class="serves">Serves {recipe.servings}</span>
       </li>
     {/each}
   </ol>

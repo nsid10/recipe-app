@@ -1,0 +1,9 @@
+/*
+  Reading styles. App.svelte puts data-look on the root element: card, print, menu or spec.
+  One file per style in this folder; main.js imports them all. Each look changes the colour tokens
+  and the type, then adjusts the few shapes that differ. Light or dark still comes from data-theme.
+  The selectors start with :root[data-look] so they win over the components' own scoped styles.
+
+  Card is the original look and has no rules of its own: it is the base in ../app.css and in the
+  components' own styles.
+*/

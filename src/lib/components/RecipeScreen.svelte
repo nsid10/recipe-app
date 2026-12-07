@@ -24,7 +24,7 @@
       .filter((p) => p.prep.length || p.cook.length),
   )
 
-  let details = $derived([`Serves ${recipe.servings}`, ...recipe.equipment].join(' · '))
+  let details = $derived(recipe.equipment.join(' · '))
 </script>
 
 <header class="top">
@@ -36,7 +36,7 @@
 
 <div class="title">
   <h1>{recipe.title || 'Untitled'}</h1>
-  <p class="meta">{details}</p>
+  {#if details}<p class="meta">{details}</p>{/if}
 </div>
 
 {#key route.mode}
@@ -46,7 +46,7 @@
     {:else if route.mode === 'cook'}
       {#if cardPages.length}
         <div class="scale" role="group" aria-label="Servings">
-          <span class="scale-label">Makes {scaleServings(recipe.servings, scale)}</span>
+          <span class="scale-label">Servings {scaleServings(recipe.servings, scale)}</span>
           {#each SCALES as option (option)}
             <button aria-pressed={scale === option} onclick={() => (scale = option)}>
               {option === 0.5 ? '½' : option}×

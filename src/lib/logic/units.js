@@ -69,34 +69,43 @@ export function toNumber(text) {
 
 const near = (value) => Math.abs(value - Math.round(value)) < 1e-6
 
-// Picks the unit a person would measure with. 12 tsp becomes 1/4 cup, 9 tsp becomes 3 Tbsp,
-// 4 tsp stays 4 tsp. `base` is the amount in tsp (volume) or oz (weight).
-// Returns { value, unit }, or null when the kind has no such choice (metric, or no unit).
-export function bestUnit(kind, base) {
-  if (kind === 'volume') {
-    const cups = base / 48
-    if (cups >= 0.25 - 1e-9 && near(cups * 4)) {
-      if (cups >= 16 - 1e-9 && near(cups / 16)) return { value: cups / 16, unit: BY_NAME.get('gallon') }
-      if (cups >= 4 - 1e-9 && near(cups / 4)) return { value: cups / 4, unit: BY_NAME.get('quart') }
-      return { value: cups, unit: BY_NAME.get('cup') }
-    }
-    if (base >= 3 - 1e-9 && near((base / 3) * 2)) return { value: base / 3, unit: BY_NAME.get('Tbsp') }
-    return { value: base, unit: BY_NAME.get('tsp') }
+// Cup sizes a cook has a measure for: thirds, halves and quarters.
+function snapToCup(cups, tolerance) {
+  let best = null
+  for (const parts of [3, 4]) {
+    const candidate = Math.round(cups * parts) / parts
+    if (best === null || Math.abs(candidate - cups) < Math.abs(best - cups)) best = candidate
   }
-  if (kind === 'weight') {
-    if (base >= 16 - 1e-9 && near((base / 16) * 4)) return { value: base / 16, unit: BY_NAME.get('lbs') }
-    return { value: base, unit: BY_NAME.get('oz') }
-  }
-  return null
+  return Math.abs(best - cups) <= tolerance + 1e-9 ? best : null
 }
 
-// Units that tidying may swap for another. Pinch, dash, fl oz, pint and weights stay as written.
-const TIDY = new Set(['tsp', 'Tbsp', 'cup', 'quart', 'gallon'])
+// Volumes in tsp, Tbsp and cup are shown the way a cook measures them. `tsp` is the amount in tsp.
+//   under 3 tsp           stays in tsp
+//   3 tsp                 1 Tbsp;  4.5 tsp  1.5 Tbsp;  other amounts up to 6 tsp stay in tsp
+//   6 tsp and up          Tbsp, to the nearest 0.5
+//   over 4 Tbsp           the nearest third, half or quarter cup, if it is within 0.5 Tbsp
+//   over 8 Tbsp           always cups (a third or quarter when close, else the plain decimal)
+export function bestVolume(tsp) {
+  const Tbsp = BY_NAME.get('Tbsp')
+  const cup = BY_NAME.get('cup')
+  const tbsp = tsp / 3
+  if (tbsp > 4 + 1e-9) {
+    const snapped = snapToCup(tsp / 48, 1.5 / 48)
+    if (snapped !== null) return { value: snapped, unit: cup }
+    if (tbsp > 8 + 1e-9) return { value: tsp / 48, unit: cup }
+  }
+  if (tsp >= 6 - 1e-9) return { value: Math.round(tbsp * 2) / 2, unit: Tbsp }
+  if (Math.abs(tsp - 3) < 1e-9 || Math.abs(tsp - 4.5) < 1e-9) return { value: tbsp, unit: Tbsp }
+  return { value: tsp, unit: BY_NAME.get('tsp') }
+}
 
-// Re-expresses a measure in the most natural unit of its kind: 3 tsp becomes 1 Tbsp.
+// Units that tidying may swap for another. Everything else stays as written.
+const TIDY = new Set(['tsp', 'Tbsp', 'cup'])
+
+// Re-expresses a measure in the unit a cook would use: 3 tsp becomes 1 Tbsp.
 export function tidyMeasure(value, unit) {
   if (!unit || !TIDY.has(unit.name)) return { value, unit }
-  return bestUnit(unit.kind, value * unit.size) ?? { value, unit }
+  return bestVolume(value * unit.size)
 }
 
 // Brackets and slashes that repeat the measure in another unit: "(800 g)", "/ 400g".

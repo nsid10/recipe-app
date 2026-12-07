@@ -33,18 +33,27 @@ export function formatQuantity(value) {
   return base ? `${base} ${glyph}` : glyph
 }
 
-function formatFor(value, unit) {
-  if (unit?.kind === 'metric') return String(Math.round(value))
-  return formatQuantity(value)
+// Measures are always decimal (0.25 cup, 1.5 Tbsp, 0.33 cup); plain counts keep fractions (1 ½ onions).
+export function formatDecimal(value) {
+  return String(Math.round(value * 100) / 100)
 }
 
+function formatFor(value, unit) {
+  if (unit?.kind === 'metric') return String(Math.round(value))
+  return unit ? formatDecimal(value) : formatQuantity(value)
+}
+
+// Scales an amount and shows it the way a cook measures it. At a factor of 1 it still tidies the unit,
+// so "3 tsp" shows as "1 Tbsp".
 export function scaleAmount(amount, factor) {
   const text = (amount ?? '').trim()
-  if (!text || factor === 1) return text
+  if (!text) return text
   const match = plainFractions(text).match(LEADING)
   if (!match) return text
   const [, first, second, word = '', tail] = match
   let unit = word ? findUnit(word) : null
+  // Counts such as "1.5 large" are left as typed at 1x.
+  if (!unit && factor === 1) return text
   // A word that is not a unit ("large") belongs to the description, not the measure.
   const description = unit ? tail : `${word}${tail}`
   const low = toNumber(first) * factor

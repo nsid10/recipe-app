@@ -2,6 +2,7 @@
 // The same ingredient listed in several places (for example garlic in a marinade and a sauce)
 // becomes one line with the amounts added together. Units are converted through the table in
 // units.js, so 1 Tbsp and 1 tsp add up to 4 tsp.
+import { scaleAmount } from './amounts.js'
 import { findUnit, unitByName, plainFractions, toNumber, tidyMeasure, LEADING } from './units.js'
 
 // Words that describe how an ingredient is prepared, not what it is.
@@ -74,7 +75,7 @@ export function consolidate(ingredients) {
     if (lines === 1 && item.parts[0].extra && item.parts[0].qty !== null) {
       label = `${label} ${item.parts[0].extra}`
     }
-    const breakdown = lines > 1 ? item.parts.map((p) => p.raw).filter(Boolean) : []
+    const breakdown = lines > 1 ? item.parts.map((p) => scaleAmount(p.raw, 1)).filter(Boolean) : []
     return { key: item.key, name: item.name, label, lines, breakdown }
   })
 }

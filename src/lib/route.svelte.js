@@ -1,27 +1,24 @@
 // Where the app is, kept in the address bar so the back button and shared links work.
 //   #/                          the contents page
-//   #/chicken-massaman          full recipe
-//   #/chicken-massaman/cards    short-hand card view
-//   #/chicken-massaman/cook     also: prep, shop, edit
-export const MODES = ['view', 'prep', 'cook', 'shop', 'edit']
+//   #/chicken-massaman          the recipe as written ("Recipe" in the bar)
+//   #/chicken-massaman/cook     Prep and Cook cards together; also: shop, edit
+export const MODES = ['view', 'cook', 'shop', 'edit']
 
 function parse() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean)
   const mode = MODES.includes(parts[1]) ? parts[1] : 'view'
-  const sub = mode === 'view' && parts[2] === 'cards' ? 'cards' : 'recipe'
-  return { id: parts[0] ?? null, mode, sub }
+  return { id: parts[0] ?? null, mode }
 }
 
 export const route = $state(parse())
 
 window.addEventListener('hashchange', () => Object.assign(route, parse()))
 
-export function href(id, mode = 'view', sub = 'recipe') {
+export function href(id, mode = 'view') {
   if (!id) return '#/'
-  const tail = mode === 'view' ? (sub === 'cards' ? '/view/cards' : '') : `/${mode}`
-  return `#/${id}${tail}`
+  return mode === 'view' ? `#/${id}` : `#/${id}/${mode}`
 }
 
-export function go(id, mode, sub) {
-  location.hash = href(id, mode, sub)
+export function go(id, mode) {
+  location.hash = href(id, mode)
 }

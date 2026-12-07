@@ -25,7 +25,8 @@ class Timers {
   items = $state({}) // key -> { endsAt: number | null, left: number, done: boolean }
   now = $state(Date.now())
   loop = null
-  // The Cook timers being run in order: { steps: [{ key, minutes }], index, finished }, or null.
+  // The timers of one card being run in order: { owner, steps: [{ key, minutes }], index, finished }, or null.
+  // `owner` names the card, so only that card shows it as running.
   sequence = $state(null)
   wakeLock = null
 
@@ -68,12 +69,12 @@ class Timers {
   }
 
   // Starts the first timer; each next one starts when the one before it finishes.
-  startSequence(steps) {
+  startSequence(steps, owner = '') {
     unlockAudio()
     const list = steps.filter((step) => step.minutes > 0)
     if (!list.length) return
     for (const step of list) delete this.items[step.key]
-    this.sequence = { steps: list, index: 0, finished: false }
+    this.sequence = { owner, steps: list, index: 0, finished: false }
     this.begin(list[0])
     this.holdScreen()
   }

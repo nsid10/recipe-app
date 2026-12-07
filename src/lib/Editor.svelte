@@ -4,6 +4,7 @@
   import { newId, allIngredients } from './recipes.js'
   import { syncRows, runsOf, mergeWithNext, splitLast, cookStepsWithoutTime, hasTime, PHASES } from './cards.js'
   import { go } from './route.svelte.js'
+  import { normalizeAmount } from './units.js'
   import { downloadJson } from './download.js'
 
   let { recipe } = $props()
@@ -249,7 +250,7 @@
               {#each page.ingredients as ing, i (ing.id)}
                 {@const span = spans(page)}
                 <tr>
-                  <td class="narrow"><input bind:value={ing.amount} aria-label="Amount" /></td>
+                  <td class="narrow"><input bind:value={ing.amount} onchange={() => (ing.amount = normalizeAmount(ing.amount))} aria-label="Amount" /></td>
                   <td class="wide"><input bind:value={ing.name} aria-label="Ingredient" /></td>
                   {#each PHASES as phase (phase)}
                     {#if span[phase].has(i)}

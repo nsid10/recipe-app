@@ -4,8 +4,7 @@
   let { recipeId } = $props()
 
   const modes = [
-    { id: 'view', label: 'View', path: 'M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1zM12 6.5v13' },
-    { id: 'prep', label: 'Prep', path: 'M4 7h13a3 3 0 0 1 3 3v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16.5 12.5h.01' },
+    { id: 'view', label: 'Recipe', path: 'M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1zM12 6.5v13' },
     { id: 'cook', label: 'Cook', path: 'M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 10h2M19 10h2M9 6.5c0-1.2 1-1.2 1-2.5M14 6.5c0-1.2 1-1.2 1-2.5' },
     { id: 'shop', label: 'Shop', path: 'M4 9h16l-1.5 9a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7zM9 9l3-5 3 5' },
     { id: 'edit', label: 'Edit', path: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3' },

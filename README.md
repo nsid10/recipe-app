@@ -10,13 +10,12 @@ A phone-first recipe book. Each recipe can be read in full, or as short-hand car
 
 Open a recipe from the contents page, then use the bar at the bottom.
 
-- **View**: the full recipe and instructions, as written. Switch to **Card view** for the short-hand version.
-- **Prep**: the prep card only. Each step shows its ingredients at the upper left and the action at the lower right.
-- **Cook**: the cook card, with a timer on every step that has a time.
+- **Recipe**: the full recipe and instructions, as written.
+- **Cook**: the Prep and Cook cards for every page, one after the other. Each step shows its ingredients at the upper left and the action at the lower right. A 1/2×, 1×, 2× or 3× selector scales every ingredient amount; timers stay as written and each card runs its own.
 - **Shop**: a shopping list that adds up ingredients used in more than one place (for example garlic in a marinade and a sauce). Ticks are remembered on the device.
 - **Edit**: tables for the ingredients, card steps, full instructions and notes. Changes save on the device as you type.
 
-A recipe can have several pages (Butter Chicken has Marinade and Final cook). Page tabs appear in the card, Prep and Cook views.
+A recipe can have several pages (Butter Chicken has Marinade and Final cook). Pages show as headings, never as tabs.
 
 ## Layout
 

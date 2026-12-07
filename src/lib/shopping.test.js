@@ -11,7 +11,7 @@ test('parseAmount reads quantity, unit and a trailing note', () => {
   assert.deepEqual(parseAmount('1.5 Tbsp'), { qty: 1.5, unit: 'Tbsp', extra: '' })
   assert.deepEqual(parseAmount('28 oz (800g)'), { qty: 28, unit: 'oz', extra: '(800g)' })
   assert.deepEqual(parseAmount('1'), { qty: 1, unit: '', extra: '' })
-  assert.deepEqual(parseAmount('1 pound'), { qty: 1, unit: 'pound', extra: '' })
+  assert.deepEqual(parseAmount('1 pound'), { qty: 1, unit: 'lbs', extra: '' })
   assert.equal(parseAmount('').qty, null)
 })
 
@@ -37,11 +37,21 @@ test('Butter Chicken combines ingredients used in the marinade and the sauce', (
   assert.deepEqual(byKey.garlic.breakdown, ['1.5 Tbsp', '1.5 Tbsp'])
 })
 
-test('a single line keeps its note, such as the metric amount', () => {
-  const list = consolidate(allIngredients(load('butter-chicken')))
-  const tomatoes = list.find((item) => item.key === 'crushed tomatoes')
-  assert.equal(tomatoes.label, '14 oz (400 g)')
-  assert.deepEqual(tomatoes.breakdown, [])
+test('a single line keeps a plain note, such as a size word', () => {
+  const list = consolidate([{ id: 'a', amount: '2 large', name: 'onions' }])
+  assert.equal(list[0].label, '2 large')
+  assert.deepEqual(list[0].breakdown, [])
+})
+
+test('amounts in different units of one kind are added together', () => {
+  const list = consolidate([
+    { id: 'a', amount: '1 Tbsp', name: 'sugar' },
+    { id: 'b', amount: '1 tsp', name: 'sugar' },
+    { id: 'c', amount: '1 cup', name: 'milk' },
+    { id: 'd', amount: '8 Tbsp', name: 'milk' },
+  ])
+  assert.equal(list.find((i) => i.key === 'sugar').label, '4 tsp')
+  assert.equal(list.find((i) => i.key === 'milk').label, '1.5 cup')
 })
 
 test('Chicken Massaman has nothing to combine', () => {

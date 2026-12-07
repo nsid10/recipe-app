@@ -6,13 +6,14 @@
 
   // One whole card for a phase (Prep or Cook). Each step is a ruled row on the same card.
   // Ingredients sit at the upper left of a row and the action at the lower right.
-  // scale multiplies the ingredient amounts (Cook mode lets you pick 1/2, 1, 2 or 3 times).
-  let { title, rows, lookup, recipeId, timers: showTimers = false, scale = 1 } = $props()
+  // scale multiplies the ingredient amounts only; timer lengths never change.
+  // cardId names this card, so "Start cooking" runs just its own timers.
+  let { title, rows, lookup, recipeId, cardId = title, timers: showTimers = true, scale = 1 } = $props()
 
   let timedSteps = $derived(
     rows.filter((row) => row.minutes > 0).map((row) => ({ key: `${recipeId}:${row.id}`, minutes: row.minutes })),
   )
-  let sequence = $derived(timers.sequence)
+  let sequence = $derived(timers.sequence?.owner === cardId ? timers.sequence : null)
   let running = $derived(!!sequence && !sequence.finished)
   let totalMinutes = $derived(rows.reduce((sum, row) => sum + (row.minutes ?? 0), 0))
 </script>
@@ -32,17 +33,17 @@
         <button onclick={() => timers.stopSequence()}>Stop</button>
       {:else if sequence?.finished}
         <span class="run-text">All timers finished</span>
-        <button onclick={() => timers.startSequence(timedSteps)}>Start again</button>
+        <button onclick={() => timers.startSequence(timedSteps, cardId)}>Start again</button>
       {:else}
-        <span class="run-text">Run every timer one after the other</span>
-        <button class="go" onclick={() => timers.startSequence(timedSteps)}>Start cooking</button>
+        <span class="run-text">Run this card's timers one after the other</span>
+        <button class="go" onclick={() => timers.startSequence(timedSteps, cardId)}>{title === 'Prep' ? 'Start prepping' : 'Start cooking'}</button>
       {/if}
     </div>
   {/if}
 
   <ol class="rows">
     {#each rows as row (row.id)}
-      <li class="row" class:highlight={row.highlight} class:current={showTimers && timers.activeKey === `${recipeId}:${row.id}`}>
+      <li class="row" class:highlight={row.highlight} class:current={showTimers && sequence && timers.activeKey === `${recipeId}:${row.id}`}>
         <div class="left">
           {#if row.ingredientIds.length}
             <ul class="ings">

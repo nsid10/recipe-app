@@ -12,38 +12,19 @@
 
   let { recipe } = $props()
 
-  // Cook mode can scale the ingredient amounts from the recipe's own servings.
+  // Cook mode scales every ingredient amount on every Prep and Cook card. Timers are not scaled.
   const SCALES = [0.5, 1, 2, 3]
   let scale = $state(1)
-  let pageId = $state(null)
-  let page = $derived(recipe.pages.find((p) => p.id === pageId) ?? recipe.pages[0])
   let lookup = $derived(ingredientLookup(recipe))
-  let prepRows = $derived(page ? rowsFor(page, 'prep') : [])
-  let cookRows = $derived(page ? rowsFor(page, 'cook') : [])
 
-  // Opening Prep or Cook on a page with no such steps (Butter Chicken's marinade has nothing
-  // to cook) moves to the first page that has some.
-  $effect(() => {
-    const mode = route.mode
-    if (mode !== 'prep' && mode !== 'cook') return
-    if (page && rowsFor(page, mode).length) return
-    const better = recipe.pages.find((p) => rowsFor(p, mode).length)
-    if (better) pageId = better.id
-  })
-
-  // Card view shows every page, one after the other. Prep and Cook show one page at a time.
-  let usesPages = $derived(route.mode === 'prep' || route.mode === 'cook')
+  // Cook mode shows every page one after the other, Prep card then Cook card. No tabs.
   let cardPages = $derived(
     recipe.pages
       .map((p) => ({ page: p, prep: rowsFor(p, 'prep'), cook: rowsFor(p, 'cook') }))
       .filter((p) => p.prep.length || p.cook.length),
   )
-  let showPageTabs = $derived(usesPages && recipe.pages.length > 1)
-  let contentKey = $derived(`${route.mode}-${route.sub}-${usesPages ? page?.id : ''}`)
 
-  let details = $derived(
-    [`Serves ${recipe.servings}`, ...recipe.equipment].join(' · '),
-  )
+  let details = $derived([`Serves ${recipe.servings}`, ...recipe.equipment].join(' · '))
 </script>
 
 <header class="top">
@@ -58,53 +39,12 @@
   <p class="meta">{details}</p>
 </div>
 
-{#if route.mode === 'view'}
-  <nav class="tabs" aria-label="View">
-    <a href={href(recipe.id, 'view', 'recipe')} aria-current={route.sub === 'recipe' ? 'page' : undefined}>
-      Full recipe
-    </a>
-    <a href={href(recipe.id, 'view', 'cards')} aria-current={route.sub === 'cards' ? 'page' : undefined}>
-      Card view
-    </a>
-  </nav>
-{/if}
-
-{#if showPageTabs}
-  <div class="tabs pages" role="group" aria-label="Pages">
-    {#each recipe.pages as p (p.id)}
-      <button aria-pressed={p.id === page.id} onclick={() => (pageId = p.id)}>{p.title}</button>
-    {/each}
-  </div>
-{/if}
-
-{#key contentKey}
+{#key route.mode}
   <div class="content" in:fly={{ y: 10, duration }}>
-    {#if route.mode === 'view' && route.sub === 'recipe'}
+    {#if route.mode === 'view'}
       <FullRecipe {recipe} />
-    {:else if route.mode === 'view'}
-      <div class="stack">
-        {#each cardPages as group (group.page.id)}
-          {#if recipe.pages.length > 1}<h2 class="page-title cap">{group.page.title || 'Untitled'}</h2>{/if}
-          {#if group.prep.length}
-            <CardSheet title="Prep" rows={group.prep} {lookup} recipeId={recipe.id} />
-          {/if}
-          {#if group.cook.length}
-            <CardSheet title="Cook" rows={group.cook} {lookup} recipeId={recipe.id} />
-          {/if}
-        {:else}
-          <p class="empty">No card steps yet. Add them in Edit.</p>
-        {/each}
-      </div>
-    {:else if route.mode === 'prep'}
-      {#if prepRows.length}
-        <CardSheet title="Prep" rows={prepRows} {lookup} recipeId={recipe.id} />
-      {:else}
-        <p class="empty">
-          No prep steps{recipe.pages.length > 1 ? ' on this page' : ''}.
-        </p>
-      {/if}
     {:else if route.mode === 'cook'}
-      {#if cookRows.length}
+      {#if cardPages.length}
         <div class="scale" role="group" aria-label="Servings">
           <span class="scale-label">Makes {scaleServings(recipe.servings, scale)}</span>
           {#each SCALES as option (option)}
@@ -113,12 +53,20 @@
             </button>
           {/each}
         </div>
-        <CardSheet title="Cook" rows={cookRows} {lookup} recipeId={recipe.id} timers {scale} />
-      {:else}
-        <p class="empty">
-          No cook steps{recipe.pages.length > 1 ? ' on this page' : ''}.
-        </p>
       {/if}
+      <div class="stack">
+        {#each cardPages as group (group.page.id)}
+          {#if recipe.pages.length > 1}<h2 class="page-title cap">{group.page.title || 'Untitled'}</h2>{/if}
+          {#if group.prep.length}
+            <CardSheet title="Prep" cardId="{group.page.id}:prep" rows={group.prep} {lookup} recipeId={recipe.id} {scale} />
+          {/if}
+          {#if group.cook.length}
+            <CardSheet title="Cook" cardId="{group.page.id}:cook" rows={group.cook} {lookup} recipeId={recipe.id} {scale} />
+          {/if}
+        {:else}
+          <p class="empty">No card steps yet. Add them in Edit.</p>
+        {/each}
+      </div>
     {:else if route.mode === 'shop'}
       <Shopping {recipe} />
     {:else if route.mode === 'edit'}
@@ -181,45 +129,6 @@
     color: var(--ink-soft);
     font-style: italic;
     font-variant-numeric: oldstyle-nums proportional-nums;
-  }
-
-  .tabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-
-  .tabs a,
-  .tabs button {
-    font: inherit;
-    cursor: pointer;
-    text-decoration: none;
-    color: var(--ink-soft);
-    background: transparent;
-    border: 1px solid var(--ink-soft);
-    border-radius: 999px;
-    min-height: 40px;
-    padding: 0 16px;
-    display: inline-flex;
-    align-items: center;
-    transition:
-      background-color 160ms ease,
-      color 160ms ease,
-      border-color 160ms ease;
-  }
-
-  .tabs a[aria-current='page'],
-  .tabs button[aria-pressed='true'] {
-    background: var(--pen);
-    border-color: var(--pen);
-    color: var(--paper);
-  }
-
-  .tabs a:focus-visible,
-  .tabs button:focus-visible {
-    outline: 2px solid var(--pen);
-    outline-offset: 2px;
   }
 
   .stack {

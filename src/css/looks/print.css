@@ -12,7 +12,7 @@
   --pen: #2b2119;
   --edge: rgba(43, 33, 25, 0.3);
   --lift: none;
-  font-size: 20px;
+  font-size: 17px;
   line-height: 1.35;
 }
 
@@ -92,7 +92,7 @@
 :root[data-look='print'] .row {
   grid-template-columns: minmax(0, 1.5fr) minmax(14px, 0.2fr) minmax(0, 1fr);
   column-gap: 8px;
-  padding: 18px 0;
+  padding: 12px 0;
   border-top: 0;
   font-size: 1.3rem;
 }
@@ -220,4 +220,8 @@
 
 :root[data-look='print'] .sheet .head {
   border-bottom: 0;
+}
+
+:root[data-look='print'] .scale button {
+  font-size: 1.2rem;
 }

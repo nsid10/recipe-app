@@ -37,4 +37,4 @@ npm run dev
 
 ## Status
 
-Prototype using three sample recipes. Edits and new recipes are stored in this browser's localStorage. Other recipes will be stored in the database later.
+Prototype using 14 sample recipes. Edits and new recipes are stored in this browser's localStorage. Other recipes will be stored in the database later.

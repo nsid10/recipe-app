@@ -1,0 +1,47 @@
+{
+  "id": "chicken-soup-medley",
+  "title": "Chicken Soup Medley",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Dutch Oven"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Heat the oil in a large pot on medium heat. Add the carrots, parsnips, celery, leek, and onion to the pot and cook for 4 to 5 minutes, stirring frequently. Add the garlic, salt, and pepper, and stir for another minute." },
+    { "id": "i2", "section": "", "text": "Add the thyme, tarragon, bay leaf, chicken, and broth. Bring to a boil, then reduce the heat to low and cover the pot. Simmer the soup for 15 minutes, or until the chicken is fully cooked." },
+    { "id": "i3", "section": "", "text": "With tongs, remove the chicken to a cutting board and then gently shred the chicken with two forks. Place the shredded chicken back into the pot and simmer for an additional 1 to 2 minutes." },
+    { "id": "i4", "section": "", "text": "Serve. Remove the bay leaf and sprigs." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "oil", "amount": "2 Tbsp", "name": "extra virgin olive oil", "prep": "", "cook": "Heat over medium; cook the vegetables, stirring often" },
+        { "id": "carrots", "amount": "4", "name": "medium carrots", "prep": "Peel and slice", "cook": "", "cookJoin": true },
+        { "id": "parsnips", "amount": "2", "name": "parsnips", "prep": "", "cook": "", "prepJoin": true, "cookJoin": true },
+        { "id": "celery", "amount": "3", "name": "celery ribs", "prep": "Slice", "cook": "", "cookJoin": true },
+        { "id": "onion", "amount": "0.5", "name": "medium onion", "prep": "Dice", "cook": "", "cookJoin": true },
+        { "id": "leek", "amount": "1", "name": "leek", "prep": "Halve lengthwise, slice and rinse", "cook": "", "cookJoin": true },
+        { "id": "garlic", "amount": "1.5 Tbsp", "name": "minced garlic", "prep": "", "cook": "Add; stir" },
+        { "id": "salt", "amount": "1 tsp", "name": "kosher salt", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "pepper", "amount": "0.5 tsp", "name": "freshly ground black pepper", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "chicken", "amount": "2", "name": "boneless skinless chicken breasts", "prep": "", "cook": "Add; bring to a boil, then cover and simmer on low" },
+        { "id": "thyme", "amount": "2", "name": "sprigs fresh thyme", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "tarragon", "amount": "2", "name": "sprigs fresh tarragon", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "bay", "amount": "1", "name": "bay leaf", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "broth", "amount": "5 cup", "name": "low-sodium chicken broth", "prep": "", "cook": "", "cookJoin": true }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["carrots","parsnips"], "label": "", "action": "Peel and slice", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["celery"], "label": "", "action": "Slice", "minutes": null, "auto": true },
+        { "id": "p3", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Dice", "minutes": null, "auto": true },
+        { "id": "p4", "phase": "prep", "ingredientIds": ["leek"], "label": "", "action": "Halve lengthwise, slice and rinse", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil","carrots","parsnips","celery","onion","leek"], "label": "", "action": "Heat over medium; cook the vegetables, stirring often", "minutes": 5, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["garlic","salt","pepper"], "label": "", "action": "Add; stir", "minutes": 1, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["chicken","thyme","tarragon","bay","broth"], "label": "", "action": "Add; bring to a boil, then cover and simmer on low", "minutes": 15, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["chicken"], "label": "The chicken", "action": "Remove and shred with two forks; return to the pot and simmer", "minutes": 2 },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["bay","thyme","tarragon"], "label": "To serve", "action": "Remove the bay leaf and sprigs; serve", "minutes": 0 }
+      ]
+    }
+  ],
+  "notes": []
+}

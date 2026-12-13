@@ -1,0 +1,51 @@
+{
+  "id": "spicy-beef-and-mushroom-pasta",
+  "title": "Spicy Beef & Mushroom Pasta",
+  "version": 2,
+  "servings": 6,
+  "equipment": ["Stock Pot","Dutch Oven"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Cook the pasta in a separate pot. Add salt for flavor." },
+    { "id": "i2", "section": "", "text": "Heat the olive oil in a large pot over medium heat. Add the onion and cook until they become translucent." },
+    { "id": "i3", "section": "", "text": "Add garlic and ginger paste and cook for another minute." },
+    { "id": "i4", "section": "", "text": "Add the ground beef and tomato sauce to the pot. Break up the ground beef a spoon." },
+    { "id": "i5", "section": "", "text": "Add salt and spices. Stir well to combine all the ingredients. Cook for 5 more minutes." },
+    { "id": "i6", "section": "", "text": "Add the mushrooms and cook for another 10-15 mins stirring every 3 minutes." },
+    { "id": "i7", "section": "", "text": "Add the cooked pasta to the skillet and stir until the pasta is coated with the sauce." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "pasta", "amount": "1 lbs", "name": "penne pasta", "prep": "", "cook": "Boil in a separate pot of salted water" },
+        { "id": "oil", "amount": "2 Tbsp", "name": "olive oil", "prep": "", "cook": "Heat over medium; cook the onion until translucent" },
+        { "id": "onion", "amount": "1", "name": "large yellow onion", "prep": "Dice", "cook": "", "cookJoin": true },
+        { "id": "ginger", "amount": "1 Tbsp", "name": "ginger paste", "prep": "", "cook": "Add; cook another minute" },
+        { "id": "garlic", "amount": "1.5 Tbsp", "name": "garlic paste", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "beef", "amount": "1 lbs", "name": "ground beef", "prep": "", "cook": "Add; break up the beef" },
+        { "id": "sauce", "amount": "1 lbs", "name": "pasta sauce", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "pepper", "amount": "1 tsp", "name": "black pepper", "prep": "", "cook": "Add the salt and spices; stir well and cook" },
+        { "id": "salt", "amount": "0.5 tsp", "name": "salt", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "cumin", "amount": "1 tsp", "name": "cumin", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "coriander", "amount": "0.5 tsp", "name": "coriander", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "paprika", "amount": "1 tsp", "name": "paprika", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "chili", "amount": "1 tsp", "name": "chili powder", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "cayenne", "amount": "1 tsp", "name": "cayenne pepper", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "italian", "amount": "1 Tbsp", "name": "Italian seasoning", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "mushrooms", "amount": "1 lbs", "name": "sliced mushrooms (Baby Bella or White)", "prep": "", "cook": "Add; cook, stirring every 3 minutes" }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Dice", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["pasta"], "label": "", "action": "Boil in a separate pot of salted water", "minutes": 10, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["oil","onion"], "label": "", "action": "Heat over medium; cook the onion until translucent", "minutes": 5, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["ginger","garlic"], "label": "", "action": "Add; cook another minute", "minutes": 1, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["beef","sauce"], "label": "", "action": "Add; break up the beef", "minutes": 5, "auto": true },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["pepper","salt","cumin","coriander","paprika","chili","cayenne","italian"], "label": "", "action": "Add the salt and spices; stir well and cook", "minutes": 5, "auto": true },
+        { "id": "c6", "phase": "cook", "ingredientIds": ["mushrooms"], "label": "", "action": "Add; cook, stirring every 3 minutes", "minutes": 12, "auto": true },
+        { "id": "c7", "phase": "cook", "ingredientIds": ["pasta"], "label": "The pasta", "action": "Add the cooked pasta; stir until coated", "minutes": 0 }
+      ]
+    }
+  ],
+  "notes": []
+}

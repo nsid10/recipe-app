@@ -1,0 +1,46 @@
+{
+  "id": "ground-beef-stroganoff",
+  "title": "Ground Beef Stroganoff",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Dutch Oven"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Cook the pasta or rice in a separate pot." },
+    { "id": "i2", "section": "", "text": "Preheat a heavy, deep pan over medium-high heat with olive oil. Add ground beef and stir to break down beef into tiny pieces. Add onions and minced garlic. Sauté until the onion is translucent and golden brown." },
+    { "id": "i3", "section": "", "text": "Add sliced mushrooms and sauté for another 5 minutes or until the mushrooms soften. If they release a lot of juice, let it evaporate." },
+    { "id": "i4", "section": "", "text": "Add flour and stir until fully incorporated. Be sure to mix in any lumps that form." },
+    { "id": "i5", "section": "", "text": "Add 1 cup beef broth, 1 cup whipping cream, 1 Tbsp Worcestershire sauce, 1/2 tsp salt, and 1/2 tsp black pepper and bring it to a simmer. Turn the heat to low and simmer for about 5 minutes." },
+    { "id": "i6", "section": "", "text": "Remove from the heat and add in sour cream. Stir to combine everything together and season to taste if needed." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "oil", "amount": "1 Tbsp", "name": "olive oil", "prep": "", "cook": "Heat over medium-high" },
+        { "id": "beef", "amount": "1 lbs", "name": "ground beef", "prep": "", "cook": "Break into tiny pieces; add onion and garlic; sauté until golden" },
+        { "id": "onion", "amount": "0.5", "name": "medium onion", "prep": "Dice", "cook": "", "cookJoin": true },
+        { "id": "garlic", "amount": "1 Tbsp", "name": "garlic paste", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "mushrooms", "amount": "1 lbs", "name": "sliced mushrooms", "prep": "", "cook": "Sauté until soft; let the juice evaporate" },
+        { "id": "flour", "amount": "2 Tbsp", "name": "all-purpose flour", "prep": "", "cook": "Stir in until no lumps" },
+        { "id": "broth", "amount": "1 cup", "name": "beef broth", "prep": "", "cook": "Add; bring to a simmer, then simmer on low" },
+        { "id": "cream", "amount": "1 cup", "name": "whipping cream", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "worcester", "amount": "1 Tbsp", "name": "Worcestershire sauce", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "salt", "amount": "0.5 tsp", "name": "salt", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "pepper", "amount": "0.5 tsp", "name": "ground black pepper", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "sour", "amount": "0.33 cup", "name": "sour cream", "prep": "", "cook": "Off the heat, stir in; season to taste" }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Dice", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": [], "label": "Pasta or rice", "action": "Cook in a separate pot", "minutes": null },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil"], "label": "", "action": "Heat over medium-high", "minutes": 2, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["beef","onion","garlic"], "label": "", "action": "Break into tiny pieces; add onion and garlic; sauté until golden", "minutes": 8, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["mushrooms"], "label": "", "action": "Sauté until soft; let the juice evaporate", "minutes": 5, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["flour"], "label": "", "action": "Stir in until no lumps", "minutes": 1, "auto": true },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["broth","cream","worcester","salt","pepper"], "label": "", "action": "Add; bring to a simmer, then simmer on low", "minutes": 5, "auto": true },
+        { "id": "c6", "phase": "cook", "ingredientIds": ["sour"], "label": "", "action": "Off the heat, stir in; season to taste", "minutes": 1, "auto": true }
+      ]
+    }
+  ],
+  "notes": []
+}

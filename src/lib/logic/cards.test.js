@@ -1,13 +1,18 @@
 // Run with: npm test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { allIngredients, normalizeRecipe, syncRows, mergeWithNext, splitLast, naturalOrder, cookStepsWithoutTime } from './cards.js'
+
+// Every recipe file in src/recipes/.
+const sampleNames = readdirSync(new URL('../../recipes/', import.meta.url))
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => file.slice(0, -5))
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../../recipes/${name}.json`, import.meta.url), 'utf8'))
 
 test('every card row refers to an ingredient that exists', () => {
-  for (const name of ['chicken-massaman', 'butter-chicken', 'creamy-tomato-soup']) {
+  for (const name of sampleNames) {
     const recipe = load(name)
     const ids = new Set(allIngredients(recipe).map((ing) => ing.id))
     for (const page of recipe.pages) {
@@ -19,7 +24,7 @@ test('every card row refers to an ingredient that exists', () => {
 })
 
 test('sample card rows already match their ingredient tables', () => {
-  for (const name of ['chicken-massaman', 'butter-chicken', 'creamy-tomato-soup']) {
+  for (const name of sampleNames) {
     for (const page of load(name).pages) {
       const before = JSON.stringify(page.rows)
       assert.equal(JSON.stringify(syncRows(structuredClone(page))), before, `${name}: ${page.title}`)
@@ -91,7 +96,7 @@ test('a custom step order lasts until the ingredient table changes', () => {
 })
 
 test('every cook step in the samples has a time', () => {
-  for (const name of ['chicken-massaman', 'butter-chicken', 'creamy-tomato-soup']) {
+  for (const name of sampleNames) {
     assert.deepEqual(cookStepsWithoutTime(load(name)).map((r) => r.id), [], name)
   }
   // Empty is missing; 0 is a valid answer meaning "no timer"; prep never needs one.

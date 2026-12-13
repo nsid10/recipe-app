@@ -1,0 +1,43 @@
+{
+  "id": "shakshuka-stew",
+  "title": "Shakshuka Stew",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Dutch Oven"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Heat olive oil in a large pan and sauté onions for 2 mins." },
+    { "id": "i2", "section": "", "text": "Add tomatoes and pinch of sugar and cook for 5 mins." },
+    { "id": "i3", "section": "", "text": "Add the stock and potatoes. Mix with salt, black pepper, coriander, cumin, and chili powder. Cook over medium heat for 15 mins or until potatoes are soft, stirring occasionally." },
+    { "id": "i4", "section": "", "text": "Reduce heat to low. Crack eggs carefully and place over the soup, making sure they are evenly spaced. Do not mix the eggs. Add herbs and cook covered for 10 mins." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "oil", "amount": "2 Tbsp", "name": "olive oil", "prep": "", "cook": "Heat; sauté the onion" },
+        { "id": "onion", "amount": "1", "name": "large onion", "prep": "Dice", "cook": "", "cookJoin": true },
+        { "id": "tomatoes", "amount": "2", "name": "cans (28 oz) diced tomatoes", "prep": "", "cook": "Add; cook" },
+        { "id": "sugar", "amount": "1 pinch", "name": "sugar", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "stock", "amount": "1 cup", "name": "vegetable stock", "prep": "", "cook": "Add; cook over medium until the potatoes are soft, stirring" },
+        { "id": "potatoes", "amount": "3-4", "name": "large potatoes", "prep": "Cut into large cubes", "cook": "", "cookJoin": true },
+        { "id": "salt", "amount": "1 tsp", "name": "salt", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "pepper", "amount": "1 Tbsp", "name": "black pepper", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "coriander", "amount": "1 Tbsp", "name": "coriander", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "cumin", "amount": "1 Tbsp", "name": "cumin", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "chili", "amount": "1 Tbsp", "name": "chili powder", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "herbs", "amount": "1 tsp", "name": "mix of dill and rosemary", "prep": "", "cook": "Low heat; crack the eggs on top, do not stir; add herbs; cover" },
+        { "id": "eggs", "amount": "6-8", "name": "eggs", "prep": "", "cook": "", "cookJoin": true }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Dice", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["potatoes"], "label": "", "action": "Cut into large cubes", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil","onion"], "label": "", "action": "Heat; sauté the onion", "minutes": 2, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["tomatoes","sugar"], "label": "", "action": "Add; cook", "minutes": 5, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["stock","potatoes","salt","pepper","coriander","cumin","chili"], "label": "", "action": "Add; cook over medium until the potatoes are soft, stirring", "minutes": 15, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["herbs","eggs"], "label": "", "action": "Low heat; crack the eggs on top, do not stir; add herbs; cover", "minutes": 10, "auto": true }
+      ]
+    }
+  ],
+  "notes": []
+}

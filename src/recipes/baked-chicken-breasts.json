@@ -1,0 +1,35 @@
+{
+  "id": "baked-chicken-breasts",
+  "title": "Baked Chicken Breasts",
+  "version": 2,
+  "servings": 2,
+  "equipment": ["Baking Tray"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Preheat the oven to 425° F." },
+    { "id": "i2", "section": "", "text": "On the aluminum foil in the tray spread ghee where the chicken would go." },
+    { "id": "i3", "section": "", "text": "Dredge the chicken tenders in Worcestershire sauce. Season with salt and pepper." },
+    { "id": "i4", "section": "", "text": "Place the baking sheet in the oven and bake for 20 minutes or until the internal temperature has reached 165° F." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "ghee", "amount": "1 Tbsp", "name": "ghee", "prep": "Spread on the foil where the chicken goes", "cook": "" },
+        { "id": "chicken", "amount": "2", "name": "chicken breasts", "prep": "Dredge in Worcestershire; season", "cook": "Bake until 165°F inside" },
+        { "id": "worcester", "amount": "1 Tbsp", "name": "Worcestershire sauce", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "salt", "amount": "1 Tbsp", "name": "Kosher salt", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "pepper", "amount": "1 Tbsp", "name": "black pepper", "prep": "", "cook": "", "prepJoin": true }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": [], "label": "Oven", "action": "Preheat to 425°F", "minutes": 10 },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["ghee"], "label": "", "action": "Spread on the foil where the chicken goes", "minutes": null, "auto": true },
+        { "id": "p3", "phase": "prep", "ingredientIds": ["chicken","worcester","salt","pepper"], "label": "", "action": "Dredge in Worcestershire; season", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["chicken"], "label": "", "action": "Bake until 165°F inside", "minutes": 20, "auto": true }
+      ]
+    }
+  ],
+  "notes": [
+    "Serve with mashed potatoes and honey glazed carrots"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "turmeric-chicken-with-asparagus",
+  "title": "Turmeric Chicken with Asparagus",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Wok","Mixing Bowl"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "In a small bowl or measuring cup, stir together ¼ cup water with the honey, pepper and ½ teaspoon salt; set honey mixture aside." },
+    { "id": "i2", "section": "", "text": "In a medium bowl, stir together the flour, turmeric and 1 teaspoon salt. Add the chicken and toss until coated." },
+    { "id": "i3", "section": "", "text": "In a medium (10-inch) nonstick skillet, heat the oil over medium-high. Add the chicken and cook until the turmeric is fragrant and the chicken is golden brown on both sides, 2 to 3 minutes per side." },
+    { "id": "i4", "section": "", "text": "Add the asparagus, season with salt, stir to combine and cook until crisp-tender, 1 to 2 minutes." },
+    { "id": "i5", "section": "", "text": "Add the honey mixture and cook, stirring, until the chicken is cooked through and the sauce has thickened, 2 to 3 minutes." },
+    { "id": "i6", "section": "", "text": "Remove from heat and stir in the vinegar. Season to taste with salt and pepper. Serve with lime squeezed over top, if you like." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "honey", "amount": "3 Tbsp", "name": "honey", "prep": "Stir with ¼ cup water, ½ tsp of the salt and the pepper; set aside", "cook": "" },
+        { "id": "pepper", "amount": "1 tsp", "name": "black pepper, plus more to taste", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "salt", "amount": "1.5 tsp", "name": "kosher salt", "prep": "", "cook": "" },
+        { "id": "flour", "amount": "2 Tbsp", "name": "all-purpose flour", "prep": "Stir with 1 tsp of the salt; toss the chicken to coat", "cook": "" },
+        { "id": "turmeric", "amount": "1.5 tsp", "name": "ground turmeric", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "chicken", "amount": "1 lbs", "name": "boneless, skinless chicken thighs, cut into 1-inch pieces", "prep": "", "cook": "Heat the oil over medium-high; cook until golden on both sides", "prepJoin": true },
+        { "id": "oil", "amount": "1 Tbsp", "name": "coconut or canola oil", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "asparagus", "amount": "12 oz", "name": "asparagus", "prep": "Trim; slice thinly on an angle", "cook": "Add; season with salt; cook until crisp-tender" },
+        { "id": "vinegar", "amount": "1 tsp", "name": "unseasoned rice vinegar or soy sauce", "prep": "", "cook": "Off the heat, stir in; season to taste" },
+        { "id": "lime", "amount": "1", "name": "lime, cut into wedges (optional)", "prep": "", "cook": "Squeeze over to serve" }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["honey","pepper"], "label": "", "action": "Stir with ¼ cup water, ½ tsp of the salt and the pepper; set aside", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["flour","turmeric","chicken"], "label": "", "action": "Stir with 1 tsp of the salt; toss the chicken to coat", "minutes": null, "auto": true },
+        { "id": "p3", "phase": "prep", "ingredientIds": ["asparagus"], "label": "", "action": "Trim; slice thinly on an angle", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["chicken","oil"], "label": "", "action": "Heat the oil over medium-high; cook until golden on both sides", "minutes": 5, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["asparagus"], "label": "", "action": "Add; season with salt; cook until crisp-tender", "minutes": 2, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["honey","pepper"], "label": "The sauce", "action": "Add the honey mixture; cook, stirring, until thickened", "minutes": 3 },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["vinegar"], "label": "", "action": "Off the heat, stir in; season to taste", "minutes": 1, "auto": true },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["lime"], "label": "", "action": "Squeeze over to serve", "minutes": 0, "auto": true }
+      ]
+    }
+  ],
+  "notes": []
+}

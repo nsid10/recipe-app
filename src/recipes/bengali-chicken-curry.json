@@ -1,0 +1,45 @@
+{
+  "id": "bengali-chicken-curry",
+  "title": "Bengali Chicken Curry",
+  "version": 2,
+  "servings": 6,
+  "equipment": ["Dutch Oven"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Heat the olive oil in a large skillet over medium-high heat. Cook and stir the onions in the hot oil until translucent, about 5 minutes." },
+    { "id": "i2", "section": "", "text": "Add the ginger-garlic paste and continue cooking another 5 minutes." },
+    { "id": "i3", "section": "", "text": "Reduce heat to medium; stir the tomatoes into the mixture and cook until the tomatoes are pulpy, 5 to 10 minutes." },
+    { "id": "i4", "section": "", "text": "Season with the cayenne pepper, curry powder, garam masala, turmeric, and cumin; cook and stir another 5 minutes." },
+    { "id": "i5", "section": "", "text": "Add the chicken and potatoes to the mixture in the skillet; simmer, stirring occasionally, until the potatoes are tender and the chicken is no longer pink in the center, about 20 minutes." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "oil", "amount": "2 Tbsp", "name": "olive oil", "prep": "", "cook": "Heat over medium-high; cook the onion until translucent" },
+        { "id": "onion", "amount": "1", "name": "large onion", "prep": "Slice", "cook": "", "cookJoin": true },
+        { "id": "ginger", "amount": "1 Tbsp", "name": "ginger paste", "prep": "", "cook": "Add; keep cooking" },
+        { "id": "garlic", "amount": "1 Tbsp", "name": "garlic paste", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "tomatoes", "amount": "28 oz", "name": "diced tomatoes", "prep": "", "cook": "Reduce to medium; stir in; cook until pulpy" },
+        { "id": "cayenne", "amount": "1 tsp", "name": "cayenne pepper", "prep": "", "cook": "Add the spices; cook and stir" },
+        { "id": "curry", "amount": "1 tsp", "name": "curry powder or curry mix", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "garam", "amount": "1 tsp", "name": "garam masala", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "turmeric", "amount": "1 tsp", "name": "ground turmeric", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "cumin", "amount": "1 tsp", "name": "ground cumin", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "chicken", "amount": "2 lbs", "name": "chicken thighs or breasts", "prep": "Cut into bite-size pieces", "cook": "Add; simmer, stirring, until the potatoes are tender and the chicken is cooked through" },
+        { "id": "potatoes", "amount": "3", "name": "large potatoes", "prep": "Chop", "cook": "", "cookJoin": true }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Slice", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["chicken"], "label": "", "action": "Cut into bite-size pieces", "minutes": null, "auto": true },
+        { "id": "p3", "phase": "prep", "ingredientIds": ["potatoes"], "label": "", "action": "Chop", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil","onion"], "label": "", "action": "Heat over medium-high; cook the onion until translucent", "minutes": 5, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["ginger","garlic"], "label": "", "action": "Add; keep cooking", "minutes": 5, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["tomatoes"], "label": "", "action": "Reduce to medium; stir in; cook until pulpy", "minutes": 8, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["cayenne","curry","garam","turmeric","cumin"], "label": "", "action": "Add the spices; cook and stir", "minutes": 5, "auto": true },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["chicken","potatoes"], "label": "", "action": "Add; simmer, stirring, until the potatoes are tender and the chicken is cooked through", "minutes": 20, "auto": true }
+      ]
+    }
+  ],
+  "notes": []
+}

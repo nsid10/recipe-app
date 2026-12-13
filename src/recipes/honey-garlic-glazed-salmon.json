@@ -1,0 +1,45 @@
+{
+  "id": "honey-garlic-glazed-salmon",
+  "title": "Honey Garlic Glazed Salmon",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Stainless Steel Pan"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Pat salmon dry, then season with salt, pepper, and paprika. Set aside." },
+    { "id": "i2", "section": "", "text": "Add butter and oil to a large, skillet over med-high heat. Once butter is melted, add garlic, water, soy sauce, honey and lemon juice and cook 30 seconds or so, until sauce is heated through." },
+    { "id": "i3", "section": "", "text": "Add salmon and cook 3 minutes on each side. While salmon cooks, baste frequently with sauce from the pan by spooning it over the top of the salmon." }
+  ],
+  "pages": [
+    {
+      "id": "salmon",
+      "title": "Salmon",
+      "ingredients": [
+        { "id": "salmon", "amount": "4", "name": "salmon filets (6 oz each)", "prep": "Pat dry; season both sides", "cook": "" },
+        { "id": "salt", "amount": "0.5 tsp", "name": "kosher salt", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "pepper", "amount": "0.5 tsp", "name": "black pepper", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "paprika", "amount": "0.5 tsp", "name": "paprika", "prep": "", "cook": "", "prepJoin": true }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["salmon","salt","pepper","paprika"], "label": "", "action": "Pat dry; season both sides", "minutes": null, "auto": true }
+      ]
+    },
+    {
+      "id": "sauce",
+      "title": "Sauce",
+      "ingredients": [
+        { "id": "butter", "amount": "2 Tbsp", "name": "butter", "prep": "", "cook": "Melt over medium-high" },
+        { "id": "garlic", "amount": "2 Tbsp", "name": "minced garlic", "prep": "", "cook": "Add the sauce ingredients; heat through" },
+        { "id": "honey", "amount": "1/3 cup", "name": "honey", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "soy", "amount": "1/4 cup", "name": "soy sauce", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "oyster", "amount": "1 Tbsp", "name": "oyster sauce", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "lemon", "amount": "2 Tbsp", "name": "lemon juice", "prep": "", "cook": "", "cookJoin": true }
+      ],
+      "rows": [
+        { "id": "c1", "phase": "cook", "ingredientIds": ["butter"], "label": "", "action": "Melt over medium-high", "minutes": 2, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["garlic","honey","soy","oyster","lemon"], "label": "", "action": "Add the sauce ingredients; heat through", "minutes": 1, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["salmon"], "label": "", "action": "Cook the salmon, basting with the sauce", "minutes": 6 }
+      ]
+    }
+  ],
+  "notes": []
+}

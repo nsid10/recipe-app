@@ -1,0 +1,49 @@
+{
+  "id": "beef-chili",
+  "title": "Beef Chili",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Stock Pot"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Add the olive oil to a large stock pot and place it over medium-high heat for two minutes. Add the onion. Cook for 5 minutes, stirring occasionally." },
+    { "id": "i2", "section": "", "text": "Add the ground beef to the pot. Break it apart with a wooden spoon. Cook for 6-7 minutes, until the beef is browned, stirring occasionally." },
+    { "id": "i3", "section": "", "text": "Add the chili powder, cumin, sugar, tomato paste, garlic powder, salt, pepper, and optional cayenne. Stir until well combined." },
+    { "id": "i4", "section": "", "text": "Add the tomato paste, diced tomatoes (with their juice), drained beans, and tomato sauce. Stir well." },
+    { "id": "i5", "section": "", "text": "Bring the liquid to a low boil. Then, reduce the heat (low to medium-low) to gently simmer the chili, uncovered, for 10-15 minutes, stirring occasionally." },
+    { "id": "i6", "section": "", "text": "Remove the pot from the heat. Let the chili rest for 5-10 minutes before serving." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "oil", "amount": "1 Tbsp", "name": "olive oil", "prep": "", "cook": "Heat over medium-high" },
+        { "id": "onion", "amount": "1", "name": "yellow onion", "prep": "Dice", "cook": "Add; cook, stirring" },
+        { "id": "beef", "amount": "1 lbs", "name": "ground beef", "prep": "", "cook": "Break apart; brown, stirring" },
+        { "id": "chili", "amount": "1 Tbsp", "name": "chili powder", "prep": "", "cook": "Add the spices; stir until combined" },
+        { "id": "cumin", "amount": "1 Tbsp", "name": "ground cumin", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "sugar", "amount": "1 Tbsp", "name": "granulated sugar", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "paste", "amount": "1 Tbsp", "name": "tomato paste", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "garlic", "amount": "1 Tbsp", "name": "garlic powder", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "salt", "amount": "1.5 tsp", "name": "salt", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "pepper", "amount": "0.5 tsp", "name": "ground black pepper", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "cayenne", "amount": "0.25 tsp", "name": "ground cayenne pepper (optional)", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "tomatoes", "amount": "15 oz", "name": "canned diced tomatoes, with their juice", "prep": "", "cook": "Add; stir well" },
+        { "id": "beans", "amount": "16 oz", "name": "canned red kidney beans", "prep": "Drain and rinse", "cook": "", "cookJoin": true },
+        { "id": "sauce", "amount": "8 oz", "name": "canned tomato sauce", "prep": "", "cook": "", "cookJoin": true }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Dice", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["beans"], "label": "", "action": "Drain and rinse", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil"], "label": "", "action": "Heat over medium-high", "minutes": 2, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["onion"], "label": "", "action": "Add; cook, stirring", "minutes": 5, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["beef"], "label": "", "action": "Break apart; brown, stirring", "minutes": 7, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["chili","cumin","sugar","paste","garlic","salt","pepper","cayenne"], "label": "", "action": "Add the spices; stir until combined", "minutes": 1, "auto": true },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["tomatoes","beans","sauce"], "label": "", "action": "Add; stir well", "minutes": 1, "auto": true },
+        { "id": "c6", "phase": "cook", "ingredientIds": [], "label": "The chili", "action": "Bring to a low boil, then simmer uncovered, stirring", "minutes": 12 },
+        { "id": "c7", "phase": "cook", "ingredientIds": [], "label": "The chili", "action": "Take off the heat and let it rest", "minutes": 7 }
+      ]
+    }
+  ],
+  "notes": []
+}

@@ -12,7 +12,7 @@
   --pen: #7a1f2b;
   --edge: #cdb98a;
   --lift: 0 18px 30px -22px rgba(60, 40, 10, 0.6);
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -113,7 +113,7 @@
 :root[data-look='menu'] .sheet .head {
   display: block;
   text-align: center;
-  padding: 26px 26px 6px;
+  padding: 20px 26px 6px;
   border-bottom: 0;
 }
 
@@ -126,7 +126,7 @@
   justify-items: center;
   text-align: center;
   row-gap: 8px;
-  padding: 26px 30px;
+  padding: 16px 30px;
   border-top: 0;
   background-image: linear-gradient(var(--margin), var(--margin));
   background-repeat: no-repeat;
@@ -241,4 +241,8 @@
 
 :root[data-look='menu'] .bar {
   border-top-color: var(--margin);
+}
+
+:root[data-look='menu'] .scale button {
+  font-size: 1.2rem;
 }

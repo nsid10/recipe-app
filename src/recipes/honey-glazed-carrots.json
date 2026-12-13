@@ -1,0 +1,37 @@
+{
+  "id": "honey-glazed-carrots",
+  "title": "Honey Glazed Carrots",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Baking Tray"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Preheat your oven to 425°F." },
+    { "id": "i2", "section": "", "text": "In a mixing bowl, toss the carrots with the honey, garlic, ghee, oil, and spices." },
+    { "id": "i3", "section": "", "text": "Pour the carrots and glaze onto a sheet pan and spread them out. Roast for 20 to 25 minutes, tossing halfway through. You can also broil for 2-3 minutes, to get caramelization on the edges." },
+    { "id": "i4", "section": "", "text": "Transfer carrots to a serving dish and garnish with chopped herbs." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "carrots", "amount": "2 lbs", "name": "baby carrots", "prep": "Toss everything together in a mixing bowl", "cook": "Spread on a sheet pan; roast, tossing halfway" },
+        { "id": "honey", "amount": "0.25 cup", "name": "honey", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "garlic", "amount": "1 Tbsp", "name": "minced garlic", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "butter", "amount": "2 Tbsp", "name": "melted butter or ghee", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "oil", "amount": "1 tsp", "name": "olive oil", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "cinnamon", "amount": "1 tsp", "name": "cinnamon", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "ginger", "amount": "0.5 tsp", "name": "ground ginger", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "salt", "amount": "0.5 tsp", "name": "salt", "prep": "", "cook": "", "prepJoin": true },
+        { "id": "pepper", "amount": "0.25 tsp", "name": "black pepper", "prep": "", "cook": "", "prepJoin": true }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": [], "label": "Oven", "action": "Preheat to 425°F", "minutes": 10 },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["carrots","honey","garlic","butter","oil","cinnamon","ginger","salt","pepper"], "label": "", "action": "Toss everything together in a mixing bowl", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["carrots"], "label": "", "action": "Spread on a sheet pan; roast, tossing halfway", "minutes": 22, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": [], "label": "To serve", "action": "Move to a serving dish; garnish with chopped herbs", "minutes": 0 }
+      ]
+    }
+  ],
+  "notes": []
+}

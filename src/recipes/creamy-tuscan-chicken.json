@@ -1,0 +1,46 @@
+{
+  "id": "creamy-tuscan-chicken",
+  "title": "Creamy Tuscan Chicken",
+  "version": 2,
+  "servings": 4,
+  "equipment": ["Dutch Oven"],
+  "instructions": [
+    { "id": "i1", "section": "", "text": "Season both sides of each chicken thighs in Italian seasoning, salt, and pepper." },
+    { "id": "i2", "section": "", "text": "Heat 2 tablespoons of the oil in a large skillet over medium heat. Add the chicken and sear for 3 to 4 minutes on each side, until golden. Remove the chicken from the pan to a plate and set aside." },
+    { "id": "i3", "section": "", "text": "In the same skillet, add another tablespoon of oil and the onion. Sauté for 2 to 3 minutes, until the onion has softened." },
+    { "id": "i4", "section": "", "text": "Add the sun-dried tomatoes and garlic and sauté another minute, until fragrant." },
+    { "id": "i5", "section": "", "text": "Add the spinach, and sauté another minute, until just starting to wilt." },
+    { "id": "i6", "section": "", "text": "Add the heavy cream, stir together, and bring to a simmer." },
+    { "id": "i7", "section": "", "text": "Let it simmer. Place the chicken back in the pot and cook until heated through, about 5 minutes." }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "ingredients": [
+        { "id": "oil", "amount": "3 Tbsp", "name": "extra virgin olive oil", "prep": "", "cook": "Heat 2 Tbsp over medium; sear the chicken until golden, then set aside" },
+        { "id": "chicken", "amount": "4", "name": "boneless skinless chicken thighs", "prep": "Season both sides", "cook": "", "cookJoin": true },
+        { "id": "italian", "amount": "1 tsp", "name": "Italian seasoning or oregano", "prep": "", "cook": "", "prepJoin": true, "cookJoin": true },
+        { "id": "salt", "amount": "1 tsp", "name": "kosher salt", "prep": "", "cook": "", "prepJoin": true, "cookJoin": true },
+        { "id": "pepper", "amount": "0.5 tsp", "name": "freshly ground black pepper", "prep": "", "cook": "", "prepJoin": true, "cookJoin": true },
+        { "id": "onion", "amount": "0.5", "name": "yellow onion", "prep": "Dice", "cook": "Add 1 Tbsp oil; sauté until soft" },
+        { "id": "tomatoes", "amount": "0.5 cup", "name": "sun-dried tomatoes", "prep": "Slice thinly", "cook": "Sauté until fragrant" },
+        { "id": "garlic", "amount": "1 Tbsp", "name": "minced garlic", "prep": "", "cook": "", "cookJoin": true },
+        { "id": "spinach", "amount": "2 cup", "name": "baby spinach", "prep": "", "cook": "Sauté until just wilting" },
+        { "id": "cream", "amount": "1.5 cup", "name": "heavy cream", "prep": "", "cook": "Stir in; bring to a simmer" }
+      ],
+      "rows": [
+        { "id": "p1", "phase": "prep", "ingredientIds": ["chicken","italian","salt","pepper"], "label": "", "action": "Season both sides", "minutes": null, "auto": true },
+        { "id": "p2", "phase": "prep", "ingredientIds": ["onion"], "label": "", "action": "Dice", "minutes": null, "auto": true },
+        { "id": "p3", "phase": "prep", "ingredientIds": ["tomatoes"], "label": "", "action": "Slice thinly", "minutes": null, "auto": true },
+        { "id": "c1", "phase": "cook", "ingredientIds": ["oil","chicken","italian","salt","pepper"], "label": "", "action": "Heat 2 Tbsp over medium; sear the chicken until golden, then set aside", "minutes": 8, "auto": true },
+        { "id": "c2", "phase": "cook", "ingredientIds": ["onion"], "label": "", "action": "Add 1 Tbsp oil; sauté until soft", "minutes": 3, "auto": true },
+        { "id": "c3", "phase": "cook", "ingredientIds": ["tomatoes","garlic"], "label": "", "action": "Sauté until fragrant", "minutes": 1, "auto": true },
+        { "id": "c4", "phase": "cook", "ingredientIds": ["spinach"], "label": "", "action": "Sauté until just wilting", "minutes": 1, "auto": true },
+        { "id": "c5", "phase": "cook", "ingredientIds": ["cream"], "label": "", "action": "Stir in; bring to a simmer", "minutes": 3, "auto": true },
+        { "id": "c6", "phase": "cook", "ingredientIds": [], "label": "The chicken", "action": "Put back in the pot; simmer until heated through", "minutes": 5 }
+      ]
+    }
+  ],
+  "notes": []
+}
